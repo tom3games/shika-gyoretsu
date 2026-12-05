@@ -7,12 +7,12 @@ guards()
 
 // ---- 文言 ----
 const L = {
-  ja: { sub: '鹿せんべいを持った観光客', name: '鹿の<br>大行列', k1: 'スティック', v1: '倒した向きへ曲がる。止まれない', k2: '行列', v2: '近くの鹿が後ろに一列でつく。長いほど良い', k3: 'アウト', v3: '自分の行列・ほかの観光客の行列にぶつかる（柵に当たると後ろの3頭が離れる）', k4: 'せんべい', v4: '投げると、近くの観光客の列の後ろの鹿がこちらへ来る（3回）', k5: '倒す', v5: 'ほかの観光客が自分の列に当たると、その鹿が散って拾える', start: '歩きだす', lead: '鹿せんべいを持って歩くと、鹿が後ろに一列でついてくる。ほかの観光客の列と絡み合いながら、長い行列を作る', howT: '遊び方', ok: 'わかった', credit: '鹿・人の3D: Quaternius（CC0）。音: Wikimedia Commons ほか（CC0）。奈良の鹿は国の天然記念物。鹿せんべい以外は与えない。', tLeft: '倒した', tBest: '最長', tLine: '頭の行列', head: '頭', retry: 'もう一回', loading: '奈良公園へ',
-    hint: '画面のどこかを押して、曲がりたい向きへ倒す', near: 'ぶつかる', hitSelf: '自分の行列にぶつかった', hitWall: '柵にぶつかった', wallLost: n => `柵にぶつかって${n}頭が離れた`, hitTourist: '観光客にぶつかった', hitPond: '池にはまりそうになった', spot: (n, k) => `${n}の前を${k}頭で通った`, spotWait: n => `${n}まで あと少し`, rtitle: '最長の行列', cap: (n, s) => s ? `${s}の前で ${n}頭` : `奈良公園で ${n}頭`, note: (k, t, s) => `倒した観光客 ${k}人・続いた時間 ${t}・名所の写真 ${s}枚`, rname: n => `観光客${n}`, ko: (n, k) => `${n}が倒れた（${k}頭が散った）`, hitLine: n => `${n}の行列にぶつかった`, hitHead: n => `${n}と正面からぶつかった`, stole: (n, k) => `せんべいを投げた。${n}の列から${k}頭`, noThrow: '近くに観光客の列が無い', newcomer: n => `${n}が来た`, cut: 'せんべい',
-    ranks: ['ひとりで散歩', 'ちょっとした行列', '参道の行列', '奈良公園名物', '鹿の大行列'], spots: { gate: '南大門', ukimi: '浮見堂', stall: 'せんべい売り場' }, share: (n, k) => `鹿せんべいを持って奈良公園を歩いたら、${n}頭の鹿が後ろに並んだ（観光客${k}人を倒した）`, group: '群れごとついてきた', kid: '子鹿が走ってきた', boss: 'ボス鹿が並んだ（列が太くなる）' },
-  en: { sub: 'A tourist holding deer crackers', name: 'The Great<br>Deer Parade', k1: 'Stick', v1: 'Steer the way you push. You cannot stop.', k2: 'Parade', v2: 'Nearby deer line up behind you. Longer is better.', k3: 'Out', v3: 'Hit your own line or another tourist\'s line (hitting the fence loses 3 deer)', k4: 'Cracker', v4: 'Throw one and deer at the back of a nearby line come to you (3 times)', k5: 'Knock out', v5: 'If another tourist walks into your line, their deer scatter for you to pick up', start: 'Start walking', lead: 'Walk with deer crackers and deer line up behind you. Weave around the other tourists\' lines and build the longest parade.', howT: 'How to play', ok: 'Got it', credit: '3D: Quaternius (CC0). Sounds: Wikimedia Commons etc. (CC0). Nara deer are protected; feed them deer crackers only.', tLeft: 'KOs', tBest: 'Best', tLine: 'deer in line', head: '', retry: 'Again', loading: 'To Nara Park',
-    hint: 'Press anywhere and push the way you want to turn', near: 'Watch out', hitSelf: 'You walked into your own line', hitWall: 'You hit the fence', wallLost: n => `Hit the fence. ${n} deer wandered off`, hitTourist: 'You bumped into a tourist', hitPond: 'You nearly fell in the pond', spot: (n, k) => `Passed ${n} with ${k} deer`, spotWait: n => `Almost at ${n}`, rtitle: 'Longest parade', cap: (n, s) => s ? `${n} deer at ${s}` : `${n} deer in Nara Park`, note: (k, t, s) => `Tourists knocked out ${k} / Lasted ${t} / Landmark photos ${s}`, rname: n => `Tourist ${n}`, ko: (n, k) => `${n} is out (${k} deer scattered)`, hitLine: n => `You walked into ${n}'s line`, hitHead: n => `Head-on with ${n}`, stole: (n, k) => `Cracker thrown. ${k} deer from ${n}`, noThrow: 'No line close enough', newcomer: n => `${n} arrived`, cut: 'Cracker',
-    ranks: ['A quiet walk', 'A small line', 'A path parade', 'Nara Park sight', 'The Great Deer Parade'], spots: { gate: 'Nandaimon', ukimi: 'Ukimido', stall: 'the cracker stand' }, share: (n, k) => `I walked through Nara Park with deer crackers and ${n} deer lined up behind me (${k} tourists knocked out).`, group: 'A whole herd joined', kid: 'A fawn came running', boss: 'The big stag joined (the line gets wider)' },
+  ja: { sub: '鹿せんべいを持った観光客', name: '鹿の<br>大行列', k1: 'スティック', v1: '倒した向きへ曲がる。止まれない', k2: '行列', v2: '近くの鹿が後ろに一列でつく。長いほど良い', k3: 'アウト', v3: '自分の行列・ほかの観光客の行列にぶつかる（柵に当たると後ろの3頭が離れる）', k4: 'せんべい', v4: '投げると、近くの観光客の列の後ろの鹿がこちらへ来る（3回）', k5: '倒す', v5: 'ほかの観光客が自分の列に当たると、その鹿が散って拾える', start: '歩きだす', lead: 'せんべいを持って歩くと、鹿が後ろに並ぶ', howT: '遊び方', ok: 'わかった', credit: '鹿・人の3D: Quaternius（CC0）。音: Wikimedia Commons ほか（CC0）。奈良の鹿は国の天然記念物。鹿せんべい以外は与えない。', tLeft: '倒した', tBest: '最長', tLine: '頭の行列', head: '頭', retry: 'もう一回', loading: '奈良公園へ',
+    hint: '画面のどこかを押して、曲がりたい向きへ倒す', near: 'ぶつかる', hitSelf: '自分の行列にぶつかった', hitWall: '柵にぶつかった', wallLost: n => `柵で${n}頭はなれた`, hitTourist: '観光客にぶつかった', hitPond: '池にはまりそうになった', spot: (n, k) => `${n}で記念写真　${k}頭`, spotWait: n => `${n}まで あと少し`, rtitle: '最長の行列', cap: (n, s) => s ? `${s}の前で ${n}頭` : `奈良公園で ${n}頭`, note: (k, t, s) => `倒した観光客 ${k}人・続いた時間 ${t}・名所の写真 ${s}枚`, rname: n => `観光客${n}`, ko: (n, k) => `${n}が倒れた　${k}頭が散った`, hitLine: n => `${n}の行列にぶつかった`, hitHead: n => `${n}と正面からぶつかった`, stole: (n, k) => `${n}の列から${k}頭`, noThrow: '近くに観光客の列が無い', newcomer: n => `${n}が来た`, cut: 'せんべい',
+    ranks: ['ひとりで散歩', 'ちょっとした行列', '参道の行列', '奈良公園名物', '鹿の大行列'], spots: { gate: '南大門', ukimi: '浮見堂', stall: 'せんべい売り場' }, share: (n, k) => `鹿せんべいを持って奈良公園を歩いたら、${n}頭の鹿が後ろに並んだ（観光客${k}人を倒した）`, group: '群れがついた', kid: '子鹿が来た', boss: 'ボス鹿が並んだ' },
+  en: { sub: 'A tourist holding deer crackers', name: 'The Great<br>Deer Parade', k1: 'Stick', v1: 'Steer the way you push. You cannot stop.', k2: 'Parade', v2: 'Nearby deer line up behind you. Longer is better.', k3: 'Out', v3: 'Hit your own line or another tourist\'s line (hitting the fence loses 3 deer)', k4: 'Cracker', v4: 'Throw one and deer at the back of a nearby line come to you (3 times)', k5: 'Knock out', v5: 'If another tourist walks into your line, their deer scatter for you to pick up', start: 'Start walking', lead: 'Carry crackers and deer line up behind you', howT: 'How to play', ok: 'Got it', credit: '3D: Quaternius (CC0). Sounds: Wikimedia Commons etc. (CC0). Nara deer are protected; feed them deer crackers only.', tLeft: 'KOs', tBest: 'Best', tLine: 'deer in line', head: '', retry: 'Again', loading: 'To Nara Park',
+    hint: 'Press anywhere and push the way you want to turn', near: 'Watch out', hitSelf: 'You walked into your own line', hitWall: 'You hit the fence', wallLost: n => `Hit the fence. ${n} deer wandered off`, hitTourist: 'You bumped into a tourist', hitPond: 'You nearly fell in the pond', spot: (n, k) => `Photo at ${n}`, spotWait: n => `Almost at ${n}`, rtitle: 'Longest parade', cap: (n, s) => s ? `${n} deer at ${s}` : `${n} deer in Nara Park`, note: (k, t, s) => `Tourists knocked out ${k} / Lasted ${t} / Landmark photos ${s}`, rname: n => `Tourist ${n}`, ko: (n, k) => `${n} is out`, hitLine: n => `You walked into ${n}'s line`, hitHead: n => `Head-on with ${n}`, stole: (n, k) => `${k} deer from ${n}`, noThrow: 'No line close enough', newcomer: n => `${n} arrived`, cut: 'Cracker',
+    ranks: ['A quiet walk', 'A small line', 'A path parade', 'Nara Park sight', 'The Great Deer Parade'], spots: { gate: 'Nandaimon', ukimi: 'Ukimido', stall: 'the cracker stand' }, share: (n, k) => `I walked through Nara Park with deer crackers and ${n} deer lined up behind me (${k} tourists knocked out).`, group: 'A herd joined', kid: 'A fawn joined', boss: 'The stag joined' },
 }
 let lang = /^ja/.test(navigator.language || 'ja') ? 'ja' : 'en'
 try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'ja') lang = q } catch (e) {}
@@ -28,56 +28,149 @@ $('#mute').addEventListener('click', () => { muted = !muted; Snd.setMute(muted);
 const ARENA = 17, SP = 0.95, GAP0 = 1.5, WALK = 3.4
 const stage = makeStage({ fov: 50, far: 260, fog: [0xd6e4e0, 70, 170] })
 const { scene, camera, renderer } = stage
-addPark(scene, { radius: 38, trees: 170, spread: 1.7, tscale: 0.85, seed: 21 })
+// ---- 見た目: 冬の夕方の奈良公園。低い暖かい日が左奥から差し、影は右手前へそろって伸びる ----
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.outputColorSpace = THREE.SRGBColorSpace
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap
+scene.background = new THREE.Color(0xd9d3c0); scene.fog = new THREE.Fog(0xd9d3c0, 55, 120)
+for (const l of [...scene.children]) if (l.isLight) scene.remove(l)
+const hemiL = new THREE.HemisphereLight(0xdfe6f0, 0x6b6440, 1.1); scene.add(hemiL)
+const sunL = new THREE.DirectionalLight(0xffd9a6, 2.1); sunL.position.set(-16, 14, -10); scene.add(sunL); scene.add(sunL.target)
+sunL.castShadow = true; sunL.shadow.mapSize.set(1024, 1024); sunL.shadow.bias = -0.0006; sunL.shadow.normalBias = 0.02
+Object.assign(sunL.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 60 }); sunL.shadow.camera.updateProjectionMatrix()
+const fillL = new THREE.DirectionalLight(0xbcd2ff, 0.35); fillL.position.set(10, 6, 12); scene.add(fillL)
 const lam = c => new THREE.MeshLambertMaterial({ color: c })
-// 柵（石の縁）
+const shade = (m, cast = true, recv = true) => { m.traverse(o => { if (o.isMesh) { o.castShadow = cast; o.receiveShadow = recv } }); return m }
+const tr = rng(17)
+// 芝: 一枚の大きな絵。踏まれて薄くなった所・濃い所・落ち葉・木陰の濃い所・土の道（南大門から池と売り場へ）
+const groundTex = (() => {
+  const N = 1024, M = 44, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d')
+  const W2 = x => (x / M + 0.5) * N
+  g.fillStyle = '#8f9a57'; g.fillRect(0, 0, N, N)
+  // 大きなまだら（濃淡）
+  for (let i = 0; i < 260; i++) { const x = tr() * N, y = tr() * N, r = 30 + tr() * 110, l = tr(); const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, l < 0.5 ? 'rgba(70,86,38,.22)' : 'rgba(186,176,110,.22)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2) }
+  // 草の筋
+  for (let i = 0; i < 26000; i++) { const x = tr() * N, y = tr() * N, h = 52 + tr() * 30, l = 30 + tr() * 30; g.fillStyle = `hsla(${h},${25 + tr() * 25}%,${l}%,.35)`; g.fillRect(x, y, 1 + tr() * 1.5, 2 + tr() * 3) }
+  // 土の道（踏まれてはげた所）
+  const path = pts => { g.lineCap = 'round'; g.lineJoin = 'round'; for (const [w, col] of [[34, 'rgba(150,128,88,.55)'], [22, 'rgba(176,152,108,.6)']]) { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); pts.forEach(([x, z], i) => i ? g.lineTo(W2(x), W2(z)) : g.moveTo(W2(x), W2(z))); g.stroke() } }
+  path([[2, -15], [1.5, -9], [-0.5, -3], [-1.2, 4], [0.5, 11], [3, 17]]); path([[-0.5, -3], [-2.5, -4], [-5.2, -4]]); path([[0.5, 4], [4, 5.5], [8, 7.2], [12, 9.5]]); path([[1.5, -9], [7, -8], [12, -5]])
+  for (let i = 0; i < 2200; i++) { const x = tr() * N, y = tr() * N; g.fillStyle = `rgba(120,100,70,${tr() * 0.12})`; g.fillRect(x, y, 2, 2) }
+  // 落ち葉（もみじの赤と銀杏の黄）
+  for (let i = 0; i < 800; i++) { const a = tr() * 6.283, rr = (0.3 + Math.sqrt(tr()) * 0.7) * N * 0.5, x = N / 2 + Math.cos(a) * rr, y = N / 2 + Math.sin(a) * rr, k = tr(); if (rr < N * 0.3 && tr() < 0.6) continue; g.fillStyle = k < 0.45 ? `rgba(${170 + tr() * 50},${60 + tr() * 40},30,.75)` : k < 0.8 ? `rgba(${200 + tr() * 40},${160 + tr() * 40},50,.7)` : 'rgba(110,80,50,.7)'; g.save(); g.translate(x, y); g.rotate(tr() * 6); const sz = 0.7 + tr() * 1.1; g.fillRect(-2 * sz, -1 * sz, 4 * sz, 2.2 * sz); g.restore() }
+  // 柵の外は木立の下で暗く
+  const vg = g.createRadialGradient(N / 2, N / 2, W2(16.5) - N / 2, N / 2, N / 2, W2(21) - N / 2); vg.addColorStop(0, 'rgba(30,40,20,0)'); vg.addColorStop(1, 'rgba(40,46,24,.55)'); g.fillStyle = vg; g.fillRect(0, 0, N, N)
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return { t, M }
+})()
 {
-  const geo = new THREE.BoxGeometry(1.1, 0.55, 0.5), N = 90, im = new THREE.InstancedMesh(geo, lam(0x9a968a), N)
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(1, 1, 1)
-  for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2; p.set(Math.cos(a) * (ARENA + 0.6), 0.25, Math.sin(a) * (ARENA + 0.6)); q.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, -a); m.compose(p, q, s); im.setMatrixAt(i, m) }
-  scene.add(im)
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(groundTex.M, groundTex.M).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: groundTex.t })); g.position.y = 0.005; g.receiveShadow = true; scene.add(g)
+  const far = new THREE.Mesh(new THREE.CircleGeometry(90, 40).rotateX(-Math.PI / 2), lam(0x6f7840)); far.position.y = -0.01; far.receiveShadow = true; scene.add(far)
 }
-// 障害物（丸い当たり）と名所
+// 木立: 柵の外に杉と、もみじ・銀杏。手前（カメラの側）には置かない
+{
+  const trunk = new THREE.CylinderGeometry(0.22, 0.34, 3, 7).translate(0, 1.5, 0)
+  const sugi = [new THREE.ConeGeometry(1.9, 3.6, 8).translate(0, 3.6, 0), new THREE.ConeGeometry(1.5, 3.0, 8).translate(0, 5.2, 0), new THREE.ConeGeometry(1.0, 2.4, 8).translate(0, 6.6, 0)]
+  const ball = new THREE.IcosahedronGeometry(2.1, 1).translate(0, 4.2, 0)
+  const pts = []
+  for (let i = 0; i < 70; i++) { const a = tr() * 6.283, r = ARENA + 2.5 + tr() * 12, x = Math.cos(a) * r, z = Math.sin(a) * r; if (z > 9 && Math.abs(x) < 26) continue; pts.push({ x, z, s: 0.85 + tr() * 0.6, k: tr() }) }
+  const im = (geo, mat, list) => { const m = new THREE.InstancedMesh(geo, mat, Math.max(1, list.length)); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0); list.forEach((p, i) => { q.setFromAxisAngle(up, p.k * 6); m4.compose(new THREE.Vector3(p.x, 0, p.z), q, new THREE.Vector3(p.s, p.s, p.s)); m.setMatrixAt(i, m4) }); m.count = list.length; m.castShadow = true; m.receiveShadow = true; scene.add(m); return m }
+  im(trunk, lam(0x4a3426), pts)
+  const sg = pts.filter(p => p.k < 0.55), mo = pts.filter(p => p.k >= 0.55 && p.k < 0.8), ic = pts.filter(p => p.k >= 0.8)
+  for (const [geo, col] of [[sugi[0], 0x2b4a30], [sugi[1], 0x31553a], [sugi[2], 0x3a6243]]) im(geo, lam(col), sg)
+  im(ball, lam(0xb0462a), mo); im(ball, lam(0xd8a23a), ic)
+}
+// 柵: 低い石の縁と、ところどころ木の杭
+{
+  const N = 96, geo = new THREE.BoxGeometry(1.05, 0.42, 0.42), im = new THREE.InstancedMesh(geo, lam(0x7d786b), N)
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(1, 1, 1), c = new THREE.Color()
+  for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2; p.set(Math.cos(a) * (ARENA + 0.6), 0.21, Math.sin(a) * (ARENA + 0.6)); q.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, -a); s.set(1, 0.85 + tr() * 0.3, 1); m.compose(p, q, s); im.setMatrixAt(i, m); im.setColorAt(i, c.setHSL(0.11, 0.06, 0.7 + tr() * 0.25)) }
+  im.castShadow = true; im.receiveShadow = true; scene.add(im)
+}
+// 障害物（丸い当たり）と名所。当たりの位置と大きさは前と同じ
 const OBS = []
 const POND = { x: -7, z: -4, r: 3.8 }
+const RED = lam(0xa8432c), DARK = lam(0x2f2b28), WOOD = lam(0x7a5233), STONE = lam(0x8e887a), PLASTER = lam(0xece4d2)
+// 反った屋根（下の縁が外へ反り上がる）: Lathe で作る。sides=6 で六角、4 で四角
+function sweptRoof(r, h, sides) { const pts = []; for (let i = 0; i <= 8; i++) { const t = i / 8; pts.push(new THREE.Vector2(r * (1 - t) ** 1.25 + 0.02, h * t - (1 - t) ** 3 * 0.18)) } return new THREE.LatheGeometry(pts, sides, Math.PI / sides) }
 {
-  const pond = new THREE.Mesh(new THREE.CircleGeometry(POND.r, 40).rotateX(-Math.PI / 2), lam(0x5f8fa0)); pond.position.set(POND.x, 0.03, POND.z); scene.add(pond)
-  const rim = new THREE.Mesh(new THREE.RingGeometry(POND.r, POND.r + 0.4, 40).rotateX(-Math.PI / 2), lam(0x8d877a)); rim.position.set(POND.x, 0.04, POND.z); scene.add(rim)
-  // 浮見堂（池の上の六角堂）
-  const g = new THREE.Group(); g.position.set(POND.x, 0, POND.z)
-  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, p = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.8, 6), lam(0x8b3a28)); p.position.set(Math.cos(a) * 1.3, 0.9, Math.sin(a) * 1.3); g.add(p) }
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.1, 1.2, 6), lam(0x3f3832)); roof.position.y = 2.3; g.add(roof)
-  const fl = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.15, 6), lam(0x6b4a30)); fl.position.y = 0.2; g.add(fl)
-  scene.add(g)
+  // 池: 縁は石、水は空を映す明るい青緑。浮見堂は池に映る
+  const water = new THREE.Mesh(new THREE.CircleGeometry(POND.r, 48).rotateX(-Math.PI / 2), new THREE.MeshPhongMaterial({ color: 0x5f8c93, specular: 0xfff0d0, shininess: 60, transparent: true, opacity: 0.92 })); water.position.set(POND.x, 0.03, POND.z); water.receiveShadow = true; scene.add(water)
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(POND.r + 0.12, 0.2, 6, 48).rotateX(Math.PI / 2), STONE); rim.position.set(POND.x, 0.08, POND.z); shade(rim, false); scene.add(rim)
+  // 浮見堂（六角の檜皮葺き・朱の柱・欄干）
+  const hall = new THREE.Group(); hall.position.set(POND.x, 0, POND.z)
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, 0.16, 6), WOOD); deck.position.y = 0.32; hall.add(deck)
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + Math.PI / 6
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 1.7, 6), RED); p.position.set(Math.cos(a) * 1.45, 1.2, Math.sin(a) * 1.45); hall.add(p)
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.06, 0.06), RED); const a2 = a + Math.PI / 6; rail.position.set(Math.cos(a2) * 1.28, 0.7, Math.sin(a2) * 1.28); rail.rotation.y = -a2 + Math.PI / 2; hall.add(rail)
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.4, 5), DARK); leg.position.set(Math.cos(a) * 1.5, 0.12, Math.sin(a) * 1.5); hall.add(leg) }
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.14, 6), RED); beam.position.y = 2.05; hall.add(beam)
+  const roof = new THREE.Mesh(sweptRoof(2.35, 1.25, 6), new THREE.MeshLambertMaterial({ color: 0x4a3a30, side: THREE.DoubleSide })); roof.position.y = 2.12; hall.add(roof)
+  const tip = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), lam(0xb89a5a)); tip.position.y = 3.45; hall.add(tip)
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, rid = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 2.5), DARK); rid.position.set(Math.cos(a) * 1.15, 2.78, Math.sin(a) * 1.15); rid.rotation.y = -a + Math.PI / 2; rid.rotation.x = 0.5; rid.lookAt(0, 3.4, 0); hall.add(rid) }
+  // 岸へ渡る橋
+  const br = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.1, 0.8), WOOD); br.position.set(2.9, 0.3, 0); hall.add(br)
+  for (const z of [-0.4, 0.4]) { const hr = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.05, 0.05), RED); hr.position.set(2.9, 0.62, z); hall.add(hr) }
+  shade(hall); scene.add(hall)
+  // 水面の映り込み（逆さの浮見堂を薄く）
+  const refl = hall.clone(); refl.scale.y = -1; refl.position.y = 0.02; refl.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.22; o.material.depthWrite = false; o.castShadow = false; o.receiveShadow = false } })
+  const clipR = POND.r - 0.1; refl.children = refl.children.filter(o => Math.hypot(o.position.x, o.position.z) < clipR); scene.add(refl)
   OBS.push({ x: POND.x, z: POND.z, r: POND.r + 0.3, kind: 'pond' })
-  // 南大門（北の奥）
-  const gate = new THREE.Group(); gate.position.set(2, 0, -ARENA + 2.5); const red = lam(0xa8452c), dk = lam(0x3b302a)
-  for (const x of [-3, -1, 1, 3]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.5, 4.2, 0.5), red); p.position.set(x, 2.1, 0); gate.add(p) }
-  const b1 = new THREE.Mesh(new THREE.BoxGeometry(7.4, 0.5, 1.6), red); b1.position.y = 4; gate.add(b1)
-  const r1 = new THREE.Mesh(new THREE.BoxGeometry(9, 0.6, 3.2), dk); r1.position.y = 4.6; gate.add(r1)
-  const r2 = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.6, 2.4), dk); r2.position.y = 5.5; gate.add(r2)
-  scene.add(gate)
+  // 南大門（北の奥）: 朱の柱8本・白い壁・二重の黒い瓦屋根（軒が反る）
+  const gate = new THREE.Group(); gate.position.set(2, 0, -ARENA + 2.5)
+  for (const x of [-3.6, -2.4, -1, 1, 2.4, 3.6]) for (const z of [-0.7, 0.7]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 4, 10), RED); p.position.set(x, 2, z); gate.add(p) }
+  for (const x of [-3, 3]) { const w = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.6, 0.2), PLASTER); w.position.set(x, 1.6, 0); gate.add(w) }
+  const b1 = new THREE.Mesh(new THREE.BoxGeometry(8, 0.45, 1.8), RED); b1.position.y = 4.1; gate.add(b1)
+  const r1 = new THREE.Mesh(sweptRoof(4.2, 0.9, 4), new THREE.MeshLambertMaterial({ color: 0x5a554e, side: THREE.DoubleSide })); r1.scale.set(1.45, 1, 0.75); r1.position.y = 4.3; gate.add(r1)
+  const mid = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.9, 1.6), RED); mid.position.y = 5.4; gate.add(mid)
+  const r2 = new THREE.Mesh(sweptRoof(3.6, 1.4, 4), new THREE.MeshLambertMaterial({ color: 0x5a554e, side: THREE.DoubleSide })); r2.scale.set(1.45, 1, 0.75); r2.position.y = 5.8; gate.add(r2)
+  shade(gate); scene.add(gate)
   for (const x of [-3, -1, 1, 3]) OBS.push({ x: 2 + x, z: -ARENA + 2.5, r: 0.5, kind: 'pillar' })
-  // せんべい売り場
-  const st = new THREE.Group(); st.position.set(8.5, 0, 6); const wood = lam(0x7a5233)
-  const tb = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.9, 1.2), wood); tb.position.y = 0.45; st.add(tb)
-  const cv = new THREE.Mesh(new THREE.BoxGeometry(3, 0.1, 1.8), lam(0xb3392b)); cv.position.y = 2.1; st.add(cv)
-  for (const [x, z] of [[-1.3, -0.7], [1.3, -0.7], [-1.3, 0.7], [1.3, 0.7]]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.1, 0.08), wood); p.position.set(x, 1.05, z); st.add(p) }
-  scene.add(st); OBS.push({ x: 7.9, z: 6, r: 1.1, kind: 'stall' }, { x: 9.1, z: 6, r: 1.1, kind: 'stall' })
-  // 石灯籠
-  const stone = lam(0x9d978a)
+  // せんべい売り場: 赤い野点傘・緋毛氈の縁台・せんべいの束を積んだ台
+  const st = new THREE.Group(); st.position.set(8.5, 0, 6)
+  const table = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.75, 0.9), WOOD); table.position.set(0, 0.38, -0.2); st.add(table)
+  const cloth = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.05, 1.0), lam(0xb8312a)); cloth.position.set(0, 0.78, -0.2); st.add(cloth)
+  for (let k = 0; k < 6; k++) { const b = bundle(); b.position.set(-0.8 + k * 0.32, 0.8, -0.2 + (k % 2) * 0.1); b.scale.setScalar(0.9); st.add(b) }
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.3, 6), lam(0x5a3d22)); pole.position.set(0.9, 1.15, 0.4); st.add(pole)
+  const kasa = new THREE.Mesh(new THREE.ConeGeometry(1.15, 0.42, 20, 1, true), new THREE.MeshLambertMaterial({ color: 0xa8362b, side: THREE.DoubleSide })); kasa.position.set(0.9, 2.3, 0.4); st.add(kasa)
+  const bench = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.4, 0.5), lam(0xb8312a)); bench.position.set(-0.5, 0.2, 0.75); st.add(bench)
+  shade(st); scene.add(st); OBS.push({ x: 7.9, z: 6, r: 1.1, kind: 'stall' }, { x: 9.1, z: 6, r: 1.1, kind: 'stall' })
+  // 石灯籠（春日灯籠の形: 基礎・竿・中台・火袋・反った笠・宝珠）。火袋に夕方の灯り
+  const lanParts = [[new THREE.CylinderGeometry(0.4, 0.46, 0.22, 6), 0.11], [new THREE.CylinderGeometry(0.12, 0.15, 0.95, 8), 0.7], [new THREE.CylinderGeometry(0.36, 0.3, 0.16, 6), 1.25], [new THREE.BoxGeometry(0.4, 0.38, 0.4), 1.52], [sweptRoof(0.62, 0.36, 6), 1.72], [new THREE.SphereGeometry(0.1, 8, 6), 2.12]]
+  const glow = new THREE.MeshBasicMaterial({ color: 0xffc46a })
   for (const [x, z] of [[-1.5, 7], [1.5, 7], [-1.5, 3], [1.5, 3], [6, -7], [6, -3], [-11, 8], [11, -9], [-4, -12], [9, 12]]) {
-    const g2 = new THREE.Group(); g2.position.set(x, 0, z)
-    for (const [geo, y] of [[new THREE.CylinderGeometry(0.34, 0.4, 0.3, 6), 0.15], [new THREE.CylinderGeometry(0.13, 0.15, 1.0, 6), 0.8], [new THREE.BoxGeometry(0.42, 0.42, 0.42), 1.5], [new THREE.ConeGeometry(0.6, 0.4, 6), 1.92]]) { const m = new THREE.Mesh(geo, stone); m.position.y = y; g2.add(m) }
-    scene.add(g2); OBS.push({ x, z, r: 0.45, kind: 'lantern' })
+    const g2 = new THREE.Group(); g2.position.set(x, 0, z); g2.rotation.y = tr() * 6
+    const mat = lam(new THREE.Color().setHSL(0.12, 0.06 + tr() * 0.05, 0.26 + tr() * 0.06).getHex())
+    for (const [geo, y] of lanParts) { const m = new THREE.Mesh(geo, geo.type === 'LatheGeometry' ? new THREE.MeshLambertMaterial({ color: mat.color, side: THREE.DoubleSide }) : mat); m.position.y = y; g2.add(m) }
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.16), glow); win.position.set(0, 1.52, 0.205); g2.add(win)
+    const win2 = win.clone(); win2.position.z = -0.205; win2.rotation.y = Math.PI; g2.add(win2)
+    shade(g2); win.castShadow = win2.castShadow = false; scene.add(g2); OBS.push({ x, z, r: 0.45, kind: 'lantern' })
   }
 }
 const SPOTS = [{ id: 'gate', x: 2, z: -ARENA + 6, r: 2.8 }, { id: 'ukimi', x: POND.x + POND.r + 2.0, z: POND.z, r: 2.4 }, { id: 'stall', x: 8.5, z: 8.8, r: 2.3 }]
-for (const sp of SPOTS) { const ring = new THREE.Mesh(new THREE.RingGeometry(sp.r - 0.25, sp.r, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xfff1b0, transparent: true, opacity: 0.55, depthWrite: false })); ring.position.set(sp.x, 0.05, sp.z); scene.add(ring); sp.ring = ring }
+// 名所の印: 白い玉砂利の輪（地面に描く）。写真を撮れる場所の目印
+// 名所の印: 白い輪でなく、玉砂利を丸く敷いた所（地面の色のまま、縁だけ石）
+const gravelTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const gr = g.createRadialGradient(128, 128, 60, 128, 128, 128); gr.addColorStop(0, 'rgba(206,194,160,.85)'); gr.addColorStop(0.88, 'rgba(196,184,150,.8)'); gr.addColorStop(0.92, 'rgba(120,112,96,.85)'); gr.addColorStop(1, 'rgba(120,112,96,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 2600; i++) { const a = tr() * 6.283, r = Math.sqrt(tr()) * 112; g.fillStyle = `rgba(${150 + tr() * 80},${140 + tr() * 70},${110 + tr() * 60},.7)`; g.beginPath(); g.arc(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 1 + tr() * 1.6, 0, 6.283); g.fill() } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t })()
+for (const sp of SPOTS) { const ring = new THREE.Mesh(new THREE.CircleGeometry(sp.r, 40).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: gravelTex, transparent: true, depthWrite: false })); ring.position.set(sp.x, 0.015, sp.z); ring.receiveShadow = true; scene.add(ring); sp.ring = ring }
 
 // ---- 素材 ----
 const baked = await loadDeer('./')
 const herd = new Herd(scene, baked, 420)
+herd.mat.color.setScalar(1.35)
+// 列の鹿の目印: 持ち主の色の首輪と、足元の色の帯（自分＝黄、相手＝その服の色）。野良の鹿には付けない
+const OWN_ME = new THREE.Color(0xf2c230)
+const collars = new THREE.InstancedMesh(new THREE.TorusGeometry(0.12, 0.048, 6, 14), new THREE.MeshBasicMaterial({ color: 0xffffff }), 420)
+collars.count = 0; collars.frustumCulled = false; scene.add(collars)
+const bands = new THREE.InstancedMesh(new THREE.CircleGeometry(0.5, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthWrite: false }), 420)
+bands.count = 0; bands.frustumCulled = false; bands.renderOrder = 2; scene.add(bands)
+const FREE_COL = new THREE.Color(0.86, 0.84, 0.8)
+function markLines() {
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), sc = new THREE.Vector3(), col = new THREE.Color()
+  let n = 0
+  for (const d of S.deer) d._own = null
+  for (const w of [S, ...S.rivals.filter(r => r && r.alive)]) { const c = w === S ? OWN_ME : col.set(w.col); for (const d of w.line) { d._own = w; const sz = d.inst ? d.inst.s : d.K.s, h = baked.height * sz
+    e.set(0, d.yaw, 0); q.setFromEuler(e); p.set(d.x + Math.sin(d.yaw) * 0.27 * sz, h * 0.6 + (d.inst ? d.inst.y : 0), d.z + Math.cos(d.yaw) * 0.27 * sz); sc.set(sz, sz, sz); m4.compose(p, q, sc); collars.setMatrixAt(n, m4); collars.setColorAt(n, c)
+    p.set(d.x, 0.03, d.z); sc.set(0.42 * sz, 1, 0.8 * sz); m4.compose(p, q, sc); bands.setMatrixAt(n, m4); bands.setColorAt(n, c); n++ } }
+  collars.count = bands.count = n; collars.instanceMatrix.needsUpdate = bands.instanceMatrix.needsUpdate = true
+  if (n) { collars.instanceColor.needsUpdate = true; bands.instanceColor.needsUpdate = true }
+}
 const shadows = addShadows(scene, 420)
 const gl = new GLTFLoader()
 const loadGLB = url => fetch(url).then(r => r.arrayBuffer()).then(ab => new Promise((ok, ng) => gl.parse(ab, url.replace(/[^/]*$/, ''), ok, ng)))
@@ -111,9 +204,9 @@ function dress(o, col) {
   const c = new THREE.Color(col)
   o.traverse(m => { if (!m.isMesh) return; const arr = Array.isArray(m.material); const ms = (arr ? m.material : [m.material]).map(x => { if (KEEP_MAT.test(x.name)) return x; const y = x.clone(); y.color = c.clone().multiplyScalar(0.75 + Math.random() * 0.4); return y }); m.material = arr ? ms : ms[0] })
 }
-const ringGeo = new THREE.RingGeometry(0.5, 0.66, 24).rotateX(-Math.PI / 2)
+const ringGeo = new THREE.RingGeometry(0.58, 0.68, 32).rotateX(-Math.PI / 2)
 function groundRing(col) { const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.8, depthWrite: false })); m.position.y = 0.04; scene.add(m); return m }
-const meRing = groundRing(0xfff1b0)
+const meRing = groundRing(0xf3d27a)
 // 相手の見た目は使い回す（人数ぶん作っておき、倒れたら隠す）
 let RIVAL_POOL = []
 const makePool = () => RIVAL_COL.map((col, i) => { const p = person(i % 2 ? 0 : 1); dress(p.o, col); const b2 = bundle(); const h2 = p.o.getObjectByName('Wrist.R'); if (h2) { const s2 = 1 / p.o.scale.x; b2.scale.setScalar(s2 * 1.5); b2.position.set(0, 0.12 * s2, 0); b2.rotation.x = Math.PI / 2; h2.add(b2) } p.o.visible = false; return { p, col, ring: groundRing(col), tag: null } })
@@ -193,7 +286,7 @@ function start(seed, opt = {}) {
   }
 }
 function hint(t) { const h = $('#hint'); h.innerHTML = t || ''; h.hidden = !t }
-function msg(t, ms = 900, small = '') { const m = $('#msg'); m.innerHTML = t + (small ? `<small>${small}</small>` : ''); m.classList.add('on'); clearTimeout(msg.t); msg.t = setTimeout(() => m.classList.remove('on'), ms) }
+function msg(t, ms = 900, small = '') { ms = Math.min(ms, 1100); const m = $('#msg'); m.textContent = t; m.classList.add('on'); clearTimeout(msg.t); msg.t = setTimeout(() => m.classList.remove('on'), ms) }
 function warn(t) { const w = $('#warn'); if (t) { w.textContent = t; w.classList.add('on') } else w.classList.remove('on') }
 function setCount() { $('#cnum').textContent = S.line.length; $('#best').textContent = S.best; $('#kos').textContent = S.kos; const tb = $('#throw'); tb.querySelector('b').textContent = S.throws; tb.disabled = S.throws <= 0 }
 // 相手が倒れた: その列の鹿は散って、近くの鹿としてまた拾える
@@ -276,7 +369,7 @@ pad.addEventListener('pointermove', e => {
   let dx = e.clientX - fp.x, dy = e.clientY - fp.y; const L2 = Math.hypot(dx, dy)
   if (L2 > STICK_R) { dx = dx / L2 * STICK_R; dy = dy / L2 * STICK_R }
   knob.style.transform = `translate(${dx}px,${dy}px)`
-  S.inp = L2 < 8 ? { x: 0, y: 0 } : { x: dx / STICK_R, y: dy / STICK_R }
+  S.inp = L2 < 6 ? { x: 0, y: 0 } : { x: dx / STICK_R, y: dy / STICK_R }
 })
 function padUp(e) { if (!fp || e.pointerId !== fp.id) return; fp = null; stick.hidden = true; if (S) S.inp = { x: 0, y: 0 } }
 pad.addEventListener('pointerup', padUp); pad.addEventListener('pointercancel', padUp); pad.addEventListener('lostpointercapture', padUp)
@@ -364,9 +457,9 @@ function rivalThink(w) {
 // 歩く（自分も相手も）: 止まれない。曲がる速さに上限。速さは時間と列の長さで上がる
 function walk(w, dt, want) {
   const herdN = w.line.reduce((a, d) => a + (d.kind === 'herd' ? 1 : 0), 0)
-  const turn = 2.9 / (1 + w.line.length * 0.006 + herdN * 0.03)
+  const turn = 4.0 / (1 + w.line.length * 0.003 + herdN * 0.015)
   if (want != null) { let df = want - w.face; while (df > Math.PI) df -= 6.283; while (df < -Math.PI) df += 6.283; w.face += clamp(df, -turn * dt, turn * dt) }
-  const sp = Math.min(5.2, WALK + S.t * 0.008 + w.line.length * 0.012) * (w.rival ? 0.92 : 1)
+  const sp = Math.min(5.2, WALK + S.t * 0.008 + w.line.length * 0.012) * (w.rival ? 0.88 : 1)
   w.vx = Math.sin(w.face) * sp; w.vz = Math.cos(w.face) * sp
   w.px += w.vx * dt; w.pz += w.vz * dt
   for (let k = 0; k < 2; k++) { const h = obstacle(w.px, w.pz, 0.35); if (h) { const l = h.L2 || 1; w.px = h.o.x + h.dx / l * (h.o.r + 0.36); w.pz = h.o.z + h.dz / l * (h.o.r + 0.36) } }
@@ -381,7 +474,8 @@ function update(dt) {
   if (S.bot) S.bot(dt)
   // 自分
   const mag = Math.min(1, Math.hypot(S.inp.x, S.inp.y))
-  walk(S, dt, mag > 0.25 ? Math.atan2(S.inp.x, S.inp.y) : null)
+  // 指が少しでも動けば（8px）その向きへ曲がり始める
+  walk(S, dt, mag > 0.01 ? Math.atan2(S.inp.x, S.inp.y) : null)
   // 相手
   for (const w of S.rivals) if (w.alive) { if (w.ctrl === 'ai') rivalThink(w); walk(w, dt, w.ctrl === 'ai' ? w.aim : w.remoteAim) }
   for (const w of walkers()) placeLine(w)
@@ -395,8 +489,8 @@ function update(dt) {
     { const r = Math.hypot(w.px, w.pz); if (r > ARENA - 0.5) { const k = (ARENA - 0.5) / r, nx = w.px / r, nz = w.pz / r; w.px *= k; w.pz *= k
       const fx = Math.sin(w.face), fz = Math.cos(w.face), tx = -nz, tz = nx, s = fx * tx + fz * tz >= 0 ? 1 : -1
       w.face = Math.atan2(tx * s - nx * 0.15, tz * s - nz * 0.15)
-      // 柵に当たると、列の後ろの鹿が3頭驚いて離れる（柵に沿って歩くだけで安全にならないように）
-      if (!(w.wallT > S.t) && w.line.length) { w.wallT = S.t + 0.9; const lost = w.line.splice(Math.max(0, w.line.length - 3)); for (const d of lost) { d.st = 'wander'; d.grace = 1.2; d.t = 0; d.excite = 2; const a = S.R() * 6.283; d.tx = clamp(d.x + Math.cos(a) * 2 - nx * 2, -ARENA + 2, ARENA - 2); d.tz = clamp(d.z + Math.sin(a) * 2 - nz * 2, -ARENA + 2, ARENA - 2); d.walk = true }
+      // 柵に当たると、列の後ろの鹿が驚いて離れる（3頭か列の4分の1の多い方。柵に沿って歩くだけで安全にならないように）
+      if (!(w.wallT > S.t) && w.line.length) { w.wallT = S.t + 0.9; const lost = w.line.splice(Math.max(0, w.line.length - Math.max(3, Math.ceil(w.line.length * 0.25)))); for (const d of lost) { d.st = 'wander'; d.grace = 3; d.t = 0; d.excite = 2; const a = S.R() * 6.283; d.tx = clamp(d.x + Math.cos(a) * 2 - nx * 2, -ARENA + 2, ARENA - 2); d.tz = clamp(d.z + Math.sin(a) * 2 - nz * 2, -ARENA + 2, ARENA - 2); d.walk = true }
         S.events.push(['wall', +S.t.toFixed(2), w === S ? 'me' : w.name, lost.length]); if (!S.sim && w === S && typeof msg === 'function') msg(L[lang].wallLost(lost.length)) } } }
     for (const v of W) {
       if (hit) break
@@ -418,7 +512,7 @@ function update(dt) {
         for (const w of W) { const L2 = Math.hypot(w.px - d.x, w.pz - d.z); if (L2 < bd) { bd = L2; to = w } }
         if (to) {
           const grp = d.grp ? S.deer.filter(o => o.grp === d.grp && o.st === 'wander') : [d]
-          for (const o of grp) { o.st = 'join'; o.to = to; o.alertT = 0.25 + S.R() * 0.2 }
+          for (const o of grp) { o.st = 'join'; o.to = to; o.alertT = 0.25 + S.R() * 0.2; o.perk = 0.7 }
           if (to === S && !S.sim && d.kind !== 'norm' && !S['told_' + d.kind]) { S['told_' + d.kind] = true; msg(T(d.kind === 'herd' ? 'group' : d.kind === 'kid' ? 'kid' : 'boss'), 1100) }
         }
       }
@@ -471,9 +565,10 @@ function render() {
   const now = performance.now(), rdt = Math.min(0.05, (now - lastT) / 1000); lastT = now
   if (S) {
     // カメラ: 列が絡み合うのが見える高さ。自分と広場の真ん中の間を見て、行列が長いほど引く
-    const want = clamp(25 + S.line.length * 0.1, 25, 34), k = 0.55 + 0.25 * clamp(1 - S.line.length / 60, 0, 1)
+    const want = clamp(16 + S.line.length * 0.16, 16, 27), k = 0.7 + 0.2 * clamp(1 - S.line.length / 60, 0, 1)
     S.camd += (want - S.camd) * 0.03; S.camx += (S.px * k - S.camx) * 0.08; S.camz += (S.pz * k - S.camz) * 0.08
-    camera.position.set(S.camx, S.camd * 0.95, S.camz + S.camd * 0.45); camera.lookAt(S.camx, 0, S.camz - 1)
+    // 主役が見える近さ。斜め後ろ上から（約55度）。列が長くなると少しずつ引く
+    camera.position.set(S.camx, S.camd * 0.84, S.camz + S.camd * 0.6); camera.lookAt(S.camx, 0, S.camz - 1.5)
     if (me) { me.o.position.set(S.px, 0, S.pz); me.o.rotation.y = S.face; if (!S.over && !(S.waveT > 0)) me.play('Walk'); me.mixer.update(rdt) }
     meRing.position.set(S.px, 0.04, S.pz); meRing.visible = !S.preview
     for (const w of S.rivals) {
@@ -485,12 +580,18 @@ function render() {
     }
     for (const d of S.deer) {
       const m = d.inst; if (!m) continue
-      m.x = d.x; m.z = d.z; m.yaw = d.yaw
+      m.x = d.x; m.z = d.z
+      // 列の鹿は歩くたびに少し跳ね、首を振る（一本の茶色い線に見えないように）
+      const bob = d.st === 'line' || (d.sx || 0) > 1 ? Math.sin(d.ph * 2.3) : 0
+      m.y = Math.abs(bob) * 0.07; m.pitch = bob * 0.06; m.yaw = d.yaw + Math.sin(d.ph * 1.1 + d.K.s * 9) * 0.06
       const moveSp = d.st === 'line' ? 3.5 : d.sx || 0
       d.ph += moveSp * rdt
-      m.pose = d.st === 'mob' && !(d.sx > 0.3) ? 'eat' + (2 + Math.floor(S.t * 6 + d.ph) % 3) : moveSp > 2.6 ? 'run' + (Math.floor(d.ph * 1.6) % 8) : moveSp > 0.3 ? 'walk' + (Math.floor(d.ph * 3) % 8) : 'idle'
+      const free = d.st === 'wander' || d.st === 'join'
+      m.color = free && d.st === 'wander' ? FREE_COL : null
+      m.pose = d.st === 'mob' && !(d.sx > 0.3) ? 'eat' + (2 + Math.floor(S.t * 6 + d.ph) % 3) : d.st === 'join' && (d.perk = (d.perk || 0) - rdt) > 0 ? 'idle2' : moveSp > 2.6 ? 'run' + (Math.floor(d.ph * 1.6) % 8) : moveSp > 0.3 ? 'walk' + (Math.floor(d.ph * 3) % 8) : d.st === 'wander' ? 'eat' + (1 + Math.floor(S.t * 0.7 + d.ph) % 2) : 'idle'
     }
   }
+  if (S) markLines()
   herd.update(); shadows.update(herd.deer); stage.render()
   if (S && S.snapAt > 0 && S.t >= S.snapAt) { S.snapAt = -1; if (!S.over && S.line.length > (S.photoN || 0) * (S.photoSpot ? 1.4 : 1)) snapTop(null) }
 }
@@ -539,6 +640,7 @@ function sim(mode, seed, maxT = 1200) {
 }
 window.__sg = {
   dbg, get S() { return S }, sim, throwSenbei,
+  marks: () => { const m = new THREE.Matrix4(); collars.getMatrixAt(0, m); return [collars.count, bands.count, !!collars.instanceColor, m.elements.map(v => +v.toFixed(2)), collars.parent === scene] },
   autoplay: (mode = 'avoid', seed = 1) => { if (S) S.bot = makeBot(mode, seed) },
   endNow: () => { if (S && !S.over) out('self') },
   world: () => S ? { px: S.px, pz: S.pz, line: S.line.length, best: S.best, over: S.over, t: S.t, why: S.why, kos: S.kos, rivals: S.rivals.filter(r => r.alive).length } : null,

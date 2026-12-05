@@ -13,6 +13,6 @@ h = h.replace('href="base.css?v=1"', 'href="../shared/base.css?v=1"').replace('s
 h = re.sub(r'\n<script src="support.js[^>]*></script>', '', h)
 h = h.replace('id="bAgain"', 'id="retry"').replace('__sg', '__ndC')
 h = h.replace('</button></div></div>\n</section>', '</button></div><a class="link" href="../" data-t="back">試作の一覧へ</a></div>\n</section>', 1) if 'data-t="back"' not in h else h
-h = re.sub(r'game\.js\?v=\d+', 'game.js?v=12', h)
+h = re.sub(r'game\.js\?v=\d+', 'game.js?v=13', h)
 open(P + '/index.html', 'w').write(h)
 print('ok')

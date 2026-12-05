@@ -299,7 +299,7 @@ function rivalDown(w, why, by) {
   if (by === S) S.kos++
   if (!S.sim) {
     const pool = RIVAL_POOL[w.slot]; pool.p.play('HitRecieve'); setTimeout(() => { if (!w.alive && S && S.rivals[w.slot] === w) { pool.p.o.visible = false; pool.ring.visible = false; if (pool.tag) pool.tag.hidden = true } }, 1400)
-    if (by === S) { msg(L[lang].ko(L[lang].rname(w.name), n), 1300); sfx('ok', { vol: 0.5 }) } setCount()
+    if (by === S) sfx('ok', { vol: 0.5 }); setCount()
   }
   w.respawnT = S.t + RESPAWN
 }
@@ -379,11 +379,11 @@ function throwSenbei() {
   if (!S || S.over || S.throws <= 0) return false
   let best = null, bd = 9
   for (const w of S.rivals) if (w.alive) for (let i = Math.floor(w.line.length / 2); i < w.line.length; i++) { const d = w.line[i], L2 = Math.hypot(d.x - S.px, d.z - S.pz); if (L2 < bd) { bd = L2; best = w } }
-  if (!best) { if (!S.sim) msg(T('noThrow'), 800); return false }
+  if (!best) { if (!S.sim) sfx('ng', { vol: 0.4 }); return false }
   const k = Math.min(best.line.length, 3 + Math.floor(best.line.length / 4)), took = best.line.splice(best.line.length - k)
   for (const d of took) { d.st = 'join'; d.to = S; d.alertT = 0.1 }
   S.throws--; S.events.push(['throw', +S.t.toFixed(2), best.name, k])
-  if (!S.sim) { if (me) me.play('Wave'); S.waveT = 0.7; msg(L[lang].stole(L[lang].rname(best.name), k), 1100); sfx('crunch', { vol: 0.5 }); setCount() }
+  if (!S.sim) { if (me) me.play('Wave'); S.waveT = 0.7; sfx('crunch', { vol: 0.5 }); setCount() }
   return true
 }
 
@@ -491,7 +491,7 @@ function update(dt) {
       w.face = Math.atan2(tx * s - nx * 0.15, tz * s - nz * 0.15)
       // 柵に当たると、列の後ろの鹿が驚いて離れる（3頭か列の4分の1の多い方。柵に沿って歩くだけで安全にならないように）
       if (!(w.wallT > S.t) && w.line.length) { w.wallT = S.t + 0.9; const lost = w.line.splice(Math.max(0, w.line.length - Math.max(3, Math.ceil(w.line.length * 0.25)))); for (const d of lost) { d.st = 'wander'; d.grace = 3; d.t = 0; d.excite = 2; const a = S.R() * 6.283; d.tx = clamp(d.x + Math.cos(a) * 2 - nx * 2, -ARENA + 2, ARENA - 2); d.tz = clamp(d.z + Math.sin(a) * 2 - nz * 2, -ARENA + 2, ARENA - 2); d.walk = true }
-        S.events.push(['wall', +S.t.toFixed(2), w === S ? 'me' : w.name, lost.length]); if (!S.sim && w === S && typeof msg === 'function') msg(L[lang].wallLost(lost.length)) } } }
+        S.events.push(['wall', +S.t.toFixed(2), w === S ? 'me' : w.name, lost.length]) } } }
     for (const v of W) {
       if (hit) break
       for (let i = v === w ? 3 : 0; i < v.line.length; i++) { const d = v.line[i], L2 = Math.hypot(d.x - w.px, d.z - w.pz) - d.K.r; if (w === S) close = Math.min(close, L2); if (L2 < 0.32) { hit = [v === w ? 'self' : 'line', v]; break } }
@@ -513,7 +513,6 @@ function update(dt) {
         if (to) {
           const grp = d.grp ? S.deer.filter(o => o.grp === d.grp && o.st === 'wander') : [d]
           for (const o of grp) { o.st = 'join'; o.to = to; o.alertT = 0.25 + S.R() * 0.2; o.perk = 0.7 }
-          if (to === S && !S.sim && d.kind !== 'norm' && !S['told_' + d.kind]) { S['told_' + d.kind] = true; msg(T(d.kind === 'herd' ? 'group' : d.kind === 'kid' ? 'kid' : 'boss'), 1100) }
         }
       }
     } else if (d.st === 'join') {
@@ -533,21 +532,20 @@ function update(dt) {
     const inside = Math.hypot(S.px - sp.x, S.pz - sp.z) < sp.r
     if (inside && !sp.inside && S.line.length >= 8 && !(S.spotSeen[sp.id] > S.t - 20)) {
       S.spotSeen[sp.id] = S.t; S.spots++; S.events.push(['spot', +S.t.toFixed(2), sp.id, S.line.length])
-      if (!S.sim) { msg(L[lang].spot(L[lang].spots[sp.id], S.line.length), 1200); sfx('ok', { vol: 0.5 }); snapTop(sp.id) }
+      if (!S.sim) { sfx('ok', { vol: 0.5 }); snapTop(sp.id) }
       for (let i = 0; i < 2; i++) { const [x, z] = freeSpot(3); const d = addDeer('norm', x, z); d.st = 'join'; d.to = S; d.alertT = 0 }
     }
     sp.inside = inside
   }
   // 倒れた枠には、少し間を置いて新しい観光客が入ってくる（相手はいつも2人）
-  for (const w of S.rivals) if (!w.alive && S.t >= w.respawnT) { const nw = addRival(w.slot); if (!S.sim) msg(L[lang].newcomer(L[lang].rname(nw.name)), 1100) }
+  for (const w of S.rivals) if (!w.alive && S.t >= w.respawnT) { addRival(w.slot) }
   // 時間制限は無し。続くほど鹿が増え（出てくる間が短く・上限も上がる）、走ってくる鹿も速くなる
   S.pace = 1 + Math.min(0.7, S.t / 240)
   if (S.R() < dt / Math.max(0.3, 1.2 - S.t / 90) && S.deer.length < Math.min(380, 240 + S.t * 0.6)) spawn()
   if (!S.sim) {
-    warn(close < 1.6 || Math.hypot(S.px, S.pz) > ARENA - 2.5 ? T('near') : '')
     if (S.hintT > 0) { S.hintT -= dt; if (S.hintT <= 0) hint('') }
     const nx = SPOTS.find(sp => Math.hypot(S.px - sp.x, S.pz - sp.z) < sp.r + 6 && !(S.spotSeen[sp.id] > S.t - 20))
-    $('#spot').textContent = nx && S.line.length >= 8 ? L[lang].spotWait(L[lang].spots[nx.id]) : ''
+    $('#spot').textContent = ''
     if (S.waveT > 0) S.waveT -= dt
   }
 }

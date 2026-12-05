@@ -9,10 +9,10 @@ guards()
 const L = {
   ja: { sub: '鹿せんべいを持った観光客', name: '鹿の<br>大行列', k1: 'スティック', v1: '倒した向きへ曲がる。止まれない', k2: '行列', v2: '近くの鹿が後ろに一列でつく。長いほど良い', k3: 'アウト', v3: '自分の行列・ほかの観光客の行列にぶつかる（柵に当たると後ろの3頭が離れる）', k4: 'せんべい', v4: '投げると、近くの観光客の列の後ろの鹿がこちらへ来る（3回）', k5: '倒す', v5: 'ほかの観光客が自分の列に当たると、その鹿が散って拾える', start: '歩きだす', lead: 'せんべいを持って歩くと、鹿が後ろに並ぶ', howT: '遊び方', ok: 'わかった', credit: '鹿・人の3D: Quaternius（CC0）。音: Wikimedia Commons ほか（CC0）。奈良の鹿は国の天然記念物。鹿せんべい以外は与えない。', tLeft: '倒した', tBest: '最長', tLine: '頭の行列', head: '頭', retry: 'もう一回', loading: '奈良公園へ',
     hint: '画面のどこかを押して、曲がりたい向きへ倒す', near: 'ぶつかる', hitSelf: '自分の行列にぶつかった', hitWall: '柵にぶつかった', wallLost: n => `柵で${n}頭はなれた`, hitTourist: '観光客にぶつかった', hitPond: '池にはまりそうになった', spot: (n, k) => `${n}で記念写真　${k}頭`, spotWait: n => `${n}まで あと少し`, rtitle: '最長の行列', cap: (n, s) => s ? `${s}の前で ${n}頭` : `奈良公園で ${n}頭`, note: (k, t, s) => `倒した観光客 ${k}人・続いた時間 ${t}・名所の写真 ${s}枚`, rname: n => `観光客${n}`, ko: (n, k) => `${n}が倒れた　${k}頭が散った`, hitLine: n => `${n}の行列にぶつかった`, hitHead: n => `${n}と正面からぶつかった`, stole: (n, k) => `${n}の列から${k}頭`, noThrow: '近くに観光客の列が無い', newcomer: n => `${n}が来た`, cut: 'せんべい',
-    ranks: ['ひとりで散歩', 'ちょっとした行列', '参道の行列', '奈良公園名物', '鹿の大行列'], spots: { gate: '南大門', ukimi: '浮見堂', stall: 'せんべい売り場' }, share: (n, k) => `鹿せんべいを持って奈良公園を歩いたら、${n}頭の鹿が後ろに並んだ（観光客${k}人を倒した）`, group: '群れがついた', kid: '子鹿が来た', boss: 'ボス鹿が並んだ' },
+    ranks: ['ひとりで散歩', 'ちょっとした行列', '参道の行列', '奈良公園名物', '鹿の大行列'], spots: { gate: '南大門', ukimi: '浮見堂', stall: 'せんべい売り場' }, share: (n, k) => `鹿せんべいを持って奈良公園を歩いたら、${n}頭の鹿が後ろに並んだ（観光客${k}人を倒した）`, cosNote: '鹿じゃない人が1人まざっていた', group: '群れがついた', kid: '子鹿が来た', boss: 'ボス鹿が並んだ' },
   en: { sub: 'A tourist holding deer crackers', name: 'The Great<br>Deer Parade', k1: 'Stick', v1: 'Steer the way you push. You cannot stop.', k2: 'Parade', v2: 'Nearby deer line up behind you. Longer is better.', k3: 'Out', v3: 'Hit your own line or another tourist\'s line (hitting the fence loses 3 deer)', k4: 'Cracker', v4: 'Throw one and deer at the back of a nearby line come to you (3 times)', k5: 'Knock out', v5: 'If another tourist walks into your line, their deer scatter for you to pick up', start: 'Start walking', lead: 'Carry crackers and deer line up behind you', howT: 'How to play', ok: 'Got it', credit: '3D: Quaternius (CC0). Sounds: Wikimedia Commons etc. (CC0). Nara deer are protected; feed them deer crackers only.', tLeft: 'KOs', tBest: 'Best', tLine: 'deer in line', head: '', retry: 'Again', loading: 'To Nara Park',
     hint: 'Press anywhere and push the way you want to turn', near: 'Watch out', hitSelf: 'You walked into your own line', hitWall: 'You hit the fence', wallLost: n => `Hit the fence. ${n} deer wandered off`, hitTourist: 'You bumped into a tourist', hitPond: 'You nearly fell in the pond', spot: (n, k) => `Photo at ${n}`, spotWait: n => `Almost at ${n}`, rtitle: 'Longest parade', cap: (n, s) => s ? `${n} deer at ${s}` : `${n} deer in Nara Park`, note: (k, t, s) => `Tourists knocked out ${k} / Lasted ${t} / Landmark photos ${s}`, rname: n => `Tourist ${n}`, ko: (n, k) => `${n} is out`, hitLine: n => `You walked into ${n}'s line`, hitHead: n => `Head-on with ${n}`, stole: (n, k) => `${k} deer from ${n}`, noThrow: 'No line close enough', newcomer: n => `${n} arrived`, cut: 'Cracker',
-    ranks: ['A quiet walk', 'A small line', 'A path parade', 'Nara Park sight', 'The Great Deer Parade'], spots: { gate: 'Nandaimon', ukimi: 'Ukimido', stall: 'the cracker stand' }, share: (n, k) => `I walked through Nara Park with deer crackers and ${n} deer lined up behind me (${k} tourists knocked out).`, group: 'A herd joined', kid: 'A fawn joined', boss: 'The stag joined' },
+    ranks: ['A quiet walk', 'A small line', 'A path parade', 'Nara Park sight', 'The Great Deer Parade'], spots: { gate: 'Nandaimon', ukimi: 'Ukimido', stall: 'the cracker stand' }, share: (n, k) => `I walked through Nara Park with deer crackers and ${n} deer lined up behind me (${k} tourists knocked out).`, cosNote: 'One of them was not a deer', group: 'A herd joined', kid: 'A fawn joined', boss: 'The stag joined' },
 }
 let lang = /^ja/.test(navigator.language || 'ja') ? 'ja' : 'en'
 try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'ja') lang = q } catch (e) {}
@@ -25,7 +25,7 @@ $('#mute').addEventListener('click', () => { muted = !muted; Snd.setMute(muted);
 
 // ---- 舞台 ----
 // 広場は狭め（半径17m）。端は石の柵と杉の木立で閉じる
-const ARENA = 17, SP = 0.95, GAP0 = 1.5, WALK = 3.4
+const ARENA = 17, SP = 0.95, GAP0 = 1.5, WALK = 2.75
 const stage = makeStage({ fov: 50, far: 260, fog: [0xd6e4e0, 70, 170] })
 const { scene, camera, renderer } = stage
 // ---- 見た目: 冬の夕方の奈良公園。低い暖かい日が左奥から差し、影は右手前へそろって伸びる ----
@@ -165,7 +165,7 @@ function markLines() {
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), sc = new THREE.Vector3(), col = new THREE.Color()
   let n = 0
   for (const d of S.deer) d._own = null
-  for (const w of [S, ...S.rivals.filter(r => r && r.alive)]) { const c = w === S ? OWN_ME : col.set(w.col); for (const d of w.line) { d._own = w; const sz = d.inst ? d.inst.s : d.K.s, h = baked.height * sz
+  for (const w of [S, ...S.rivals.filter(r => r && r.alive)]) { const c = w === S ? OWN_ME : col.set(w.col); for (const d of w.line) { d._own = w; if (d.kind === 'cos') continue; const sz = d.inst ? d.inst.s : d.K.s, h = baked.height * sz
     e.set(0, d.yaw, 0); q.setFromEuler(e); p.set(d.x + Math.sin(d.yaw) * 0.27 * sz, h * 0.6 + (d.inst ? d.inst.y : 0), d.z + Math.cos(d.yaw) * 0.27 * sz); sc.set(sz, sz, sz); m4.compose(p, q, sc); collars.setMatrixAt(n, m4); collars.setColorAt(n, c)
     p.set(d.x, 0.03, d.z); sc.set(0.42 * sz, 1, 0.8 * sz); m4.compose(p, q, sc); bands.setMatrixAt(n, m4); bands.setColorAt(n, c); n++ } }
   collars.count = bands.count = n; collars.instanceMatrix.needsUpdate = bands.instanceMatrix.needsUpdate = true
@@ -217,20 +217,66 @@ Snd.def({ ok: './snd/ok.mp3', ng: './snd/ng.mp3', step: ['./snd/step1.mp3', './s
 const sfx = (n, o) => { if (S && !S.sim) Snd.play(n, o) }
 
 // ---- 鹿 ----
-// 普通・子鹿（速く走ってくる・小さく白っぽい）・群れ（4〜5頭がまとめてつく。そのぶん曲がりにくい）・ボス（大きく黒っぽい。列が太くなり、当たりやすい）
+// 普通・子鹿（速く走ってくる・小さく白っぽい）・群れ（4〜5頭がまとめてつく。そのぶん曲がりにくい）・ボス（まれに出る普通の2倍の角のオス。3頭分に数える。列が太くなり、当たりやすい）
+// コスプレの人（鹿の着ぐるみの人。1回の遊びで出るかどうか。1頭分）
 const KIND = {
   norm: { notice: 4.6, run: 3.8, s: 1.18, r: 0.42, col: null },
   kid: { notice: 6.5, run: 6.0, s: 0.82, r: 0.34, col: [1.25, 1.18, 1.05] },
   herd: { notice: 4.2, run: 3.4, s: 1.12, r: 0.42, col: [0.95, 0.88, 0.8] },
-  boss: { notice: 4.0, run: 3.2, s: 1.75, r: 0.78, col: [0.62, 0.56, 0.5] },
+  boss: { notice: 4.0, run: 3.0, s: 2.35, r: 0.95, col: [0.78, 0.66, 0.55] },
+  cos: { notice: 4.4, run: 3.6, s: 1.18, r: 0.42, col: null },
 }
 let S = null
 function addDeer(kind, x, z, grp = 0) {
   const K = KIND[kind]
   const d = { kind, K, x, z, yaw: S.R() * 6.28, st: 'wander', t: S.R() * 2, tx: x, tz: z, grp, ph: S.R() * 8, grace: 0, inst: null, sx: 0, sz: 0, to: null }
+  if (kind === 'cos') { if (!S.sim) d.cos = cosPerson(); S.deer.push(d); return d }
   if (!S.sim) d.inst = herd.add({ x, z, yaw: d.yaw, pose: 'idle', s: K.s * (0.95 + S.R() * 0.1), tint: 0.92 + S.R() * 0.14, color: K.col ? new THREE.Color(...K.col) : null })
   S.deer.push(d); return d
 }
+// 大きな鹿の角（枝分かれした角を左右に）。鹿の頭の位置に合わせて毎回置く
+const antlerGeo = (() => { const parts = []; for (const sd of [-1, 1]) { const b = new THREE.CylinderGeometry(0.018, 0.028, 0.34, 5); b.translate(0, 0.17, 0); b.rotateZ(-sd * 0.45); b.translate(sd * 0.06, 0, 0); parts.push(b)
+  for (const [h, a, l] of [[0.12, 0.9, 0.14], [0.22, 0.6, 0.16], [0.3, 1.1, 0.12]]) { const t = new THREE.CylinderGeometry(0.01, 0.017, l, 4); t.translate(0, l / 2, 0); t.rotateX(-a * 0.6); t.rotateZ(-sd * a * 0.5); t.translate(sd * (0.06 + h * Math.sin(0.45)), h * Math.cos(0.45), 0); parts.push(t) } }
+  const nis = parts.map(g => g.toNonIndexed()); let n = 0; for (const g of nis) n += g.attributes.position.count; const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3); let o = 0
+  for (const gi of nis) { pos.set(gi.attributes.position.array, o * 3); nor.set(gi.attributes.normal.array, o * 3); o += gi.attributes.position.count }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos.subarray(0, o * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor.subarray(0, o * 3), 3)); return g })()
+const antlers = new THREE.InstancedMesh(antlerGeo, lam(0xd9c9a3), 40); antlers.count = 0; antlers.frustumCulled = false; antlers.castShadow = true; scene.add(antlers)
+// 姿勢ごとの頭のてっぺん（体の前の方で一番高い所）。角をそこへ置く
+const HEADTOP = {}
+for (const n of baked.names) { const pa = baked.geos[n].attributes.position; let mz = -9; for (let i = 0; i < pa.count; i++) mz = Math.max(mz, pa.getZ(i))
+  let ty = -9, tz = 0; for (let i = 0; i < pa.count; i++) if (pa.getZ(i) > mz - 0.3 && pa.getY(i) > ty) { ty = pa.getY(i); tz = pa.getZ(i) } HEADTOP[n] = [tz, ty] }
+function placeAntlers() {
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), sc = new THREE.Vector3(); let n = 0
+  for (const d of S.deer) { if (d.kind !== 'boss' || !d.inst || n >= 40) continue; const m = d.inst, sz = m.s
+    const ht = HEADTOP[m.pose] || HEADTOP.idle, fw = (ht[0] - 0.06) * sz, y = (ht[1] - 0.02) * sz + (m.y || 0)
+    e.set(0, m.yaw, 0); q.setFromEuler(e); p.set(m.x + Math.sin(m.yaw) * fw, y, m.z + Math.cos(m.yaw) * fw); sc.setScalar(sz * 0.95); m4.compose(p, q, sc); antlers.setMatrixAt(n++, m4) }
+  antlers.count = n; antlers.instanceMatrix.needsUpdate = true
+}
+// コスプレの人: 茶色の着ぐるみ・角のカチューシャ。野良の時は四つ足のふり（前かがみで低く）、列に入ると一人だけ二本足で歩き、たまに振り向いて写真を撮る
+const COS_POOL = []
+function cosPerson() {
+  let c = COS_POOL.find(x => !x.o.visible); if (c) { c.o.visible = true; return c }
+  c = person(COS_POOL.length % 2); dress(c.o, 0x8a5a36)
+  const head = c.o.getObjectByName('Head'), s = 1 / c.o.scale.x
+  if (head) { for (const sd of [-1, 1]) { const a = new THREE.Mesh(antlerGeo, lam(0xd9c9a3)); a.scale.setScalar(s * 0.8); a.position.set(sd * 0.02 * s, 0.16 * s, 0); a.rotation.z = sd * 0.1; head.add(a) }
+    for (const sd of [-1, 1]) { const ear = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.1, 5), lam(0x8a5a36)); ear.scale.setScalar(s); ear.position.set(sd * 0.1 * s, 0.13 * s, 0); ear.rotation.z = -sd * 1.1; head.add(ear) } }
+  const hand = c.o.getObjectByName('Wrist.R'); if (hand) { const ph = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.1, 0.012), lam(0x1d1d22)); ph.scale.setScalar(s); ph.position.set(0, 0.08 * s, 0.03 * s); hand.add(ph) }
+  c.o.traverse(o => { if (o.isMesh) o.castShadow = true })
+  COS_POOL.push(c); return c
+}
+function drawCos(d, dt) {
+  const c = d.cos, o = c.o, lined = d.st === 'line', moving = lined || (d.sx || 0) > 0.3
+  o.position.set(d.x, 0, d.z); o.rotation.y = d.yaw
+  // 野良の時と、ついてくる途中は四つ足のふり（前に深くかがむ）。列に入ると立って歩く
+  const pretend = !lined && d.st !== 'mob'
+  o.rotation.x = pretend ? 0.95 : 0; o.position.y = pretend ? -0.32 : 0
+  d.camT = (d.camT || 0) - dt
+  if (lined && d.camT < -5 - (d.ph % 3)) d.camT = 1.1
+  if (lined && d.camT > 0) { c.play('Wave'); o.rotation.y = d.yaw + Math.PI * 0.85 }
+  else c.play(moving ? 'Walk' : 'Idle')
+  d.ph += dt; c.mixer.update(dt)
+}
+function heads(w) { let n = 0; for (const d of w.line) n += d.kind === 'boss' ? 3 : 1; return n }
 function walkers() { return [S, ...S.rivals.filter(r => r.alive)] }
 function freeSpot(minD = 6) {
   for (let k = 0; k < 40; k++) {
@@ -245,7 +291,7 @@ function spawn() {
   const r = S.R(), [x, z] = freeSpot()
   if (r < 0.14) { const g = ++S.grp, n = 4 + Math.floor(S.R() * 2); for (let i = 0; i < n; i++) addDeer('herd', x + (S.R() - 0.5) * 2, z + (S.R() - 0.5) * 2, g) }
   else if (r < 0.3) addDeer('kid', x, z)
-  else if (r < 0.37) addDeer('boss', x, z)
+  else if (r < 0.325) addDeer('boss', x, z)
   else addDeer('norm', x, z)
 }
 // 相手の観光客は常に2人（枠が2つ）。倒れたら少し間を置いて、その枠に新しい観光客が入る
@@ -268,6 +314,8 @@ function start(seed, opt = {}) {
   for (const r of RIVAL_POOL) { r.p.o.visible = false; r.ring.visible = false; if (r.tag) r.tag.hidden = true }
   seed = seed ?? (Date.now() & 0xffffff)
   S = { R: rng(seed), seed, t: 0, px: 0, pz: 6, vx: 0, vz: 0, face: Math.PI, deer: [], line: [], trail: [{ x: 0, z: 6, d: 0 }], td: 0, best: 0, over: false, sim: !!opt.sim, preview: !!opt.preview, inp: { x: 0, y: 0 }, grp: 0, spots: 0, spotSeen: {}, camx: 0, camz: 6, camd: 24, photo: null, photoCap: '', snapAt: -1, events: [], why: '', rivals: [], rivalN: 0, kos: 0, throws: 3, newT: 0 }
+  S.cosAt = S.R() < 0.6 ? 15 + S.R() * 45 : 1e9
+  for (const c of COS_POOL) c.o.visible = false
   for (let i = 0; i < 30; i++) spawn()
   if (opt.preview) {
     // タイトルの見本: 観光客の後ろに、きれいな弧で続く行列
@@ -288,7 +336,7 @@ function start(seed, opt = {}) {
 function hint(t) { const h = $('#hint'); h.innerHTML = t || ''; h.hidden = !t }
 function msg(t, ms = 900, small = '') { ms = Math.min(ms, 1100); const m = $('#msg'); m.textContent = t; m.classList.add('on'); clearTimeout(msg.t); msg.t = setTimeout(() => m.classList.remove('on'), ms) }
 function warn(t) { const w = $('#warn'); if (t) { w.textContent = t; w.classList.add('on') } else w.classList.remove('on') }
-function setCount() { $('#cnum').textContent = S.line.length; $('#best').textContent = S.best; $('#kos').textContent = S.kos; const tb = $('#throw'); tb.querySelector('b').textContent = S.throws; tb.disabled = S.throws <= 0 }
+function setCount() { $('#cnum').textContent = heads(S); $('#best').textContent = S.best; $('#kos').textContent = S.kos; const tb = $('#throw'); tb.querySelector('b').textContent = S.throws; tb.disabled = S.throws <= 0 }
 // 相手が倒れた: その列の鹿は散って、近くの鹿としてまた拾える
 function rivalDown(w, why, by) {
   if (!w.alive) return
@@ -306,8 +354,9 @@ function rivalDown(w, why, by) {
 // 自分の終わり: 鹿たちがせんべいを持った人に群がる（暗くしない・止めない）
 function out(why, by) {
   if (S.over) return
-  S.over = true; S.why = why; S.events.push(['out', +S.t.toFixed(2), why, S.line.length])
-  if (!S.sim && S.line.length > (S.photoN || 0) * (S.photoSpot ? 1.4 : 1)) snapTop(null)
+  S.over = true; S.why = why; S.events.push(['out', +S.t.toFixed(2), why, heads(S)])
+  S.cosIn = S.line.some(d => d.kind === 'cos')
+  if (!S.sim && heads(S) > (S.photoN || 0) * (S.photoSpot ? 1.4 : 1)) snapTop(null)
   for (const d of S.line) { d.st = 'mob'; d.t = 0; const a = S.R() * 6.283, r = 0.7 + S.R() * 1.4; d.tx = S.px + Math.cos(a) * r; d.tz = S.pz + Math.sin(a) * r }
   for (const d of S.deer) if (d.st !== 'mob' && d.st !== 'line' && Math.hypot(d.x - S.px, d.z - S.pz) < 8) { d.st = 'mob'; const a = S.R() * 6.283, r = 1.5 + S.R() * 2; d.tx = S.px + Math.cos(a) * r; d.tz = S.pz + Math.sin(a) * r }
   S.result = { best: S.best, why, spots: S.spots, kos: S.kos, t: Math.round(S.t), time: S.t, by: by ? by.name : '' }
@@ -324,7 +373,7 @@ function rankOf(n) { return n >= 80 ? 4 : n >= 50 ? 3 : n >= 25 ? 2 : n >= 8 ? 1
 function fillResult() {
   const r = S.result; if (!r) return
   $('#rtitle').textContent = T('rtitle'); $('#rcount').textContent = r.best; $('#rrank').textContent = L[lang].ranks[rankOf(r.best)]
-  $('#rnote').textContent = L[lang].note(r.kos, fmtT(r.time), r.spots)
+  $('#rnote').textContent = L[lang].note(r.kos, fmtT(r.time), r.spots) + (S.cosIn ? '\n' + T('cosNote') : '')
   if (S.photo) $('#rphoto').src = S.photo
   $('#rcap').textContent = L[lang].cap(S.photoN || r.best, S.photoSpot ? L[lang].spots[S.photoSpot] : '')
 }
@@ -348,7 +397,7 @@ function snapTop(spotId) {
   g.lineWidth = 14; g.strokeStyle = '#3b2810'; g.fillStyle = '#fff8e6'
   g.strokeText(txt, 30, W - 40); g.fillText(txt, 30, W - 40)
   const w = g.measureText(txt).width; g.font = '900 48px "Hiragino Mincho ProN",serif'; g.lineWidth = 8; g.strokeText(unit, 40 + w, W - 44); g.fillText(unit, 40 + w, W - 44)
-  S.photo = c.toDataURL('image/jpeg', 0.86); S.photoN = n; S.photoSpot = spotId || null
+  S.photo = c.toDataURL('image/jpeg', 0.86); S.photoN = heads(S); S.photoSpot = spotId || null
 }
 $('#share').addEventListener('click', async () => {
   const url = location.origin + location.pathname, text = L[lang].share(S.result.best, S.result.kos)
@@ -459,7 +508,7 @@ function walk(w, dt, want) {
   const herdN = w.line.reduce((a, d) => a + (d.kind === 'herd' ? 1 : 0), 0)
   const turn = 4.0 / (1 + w.line.length * 0.003 + herdN * 0.015)
   if (want != null) { let df = want - w.face; while (df > Math.PI) df -= 6.283; while (df < -Math.PI) df += 6.283; w.face += clamp(df, -turn * dt, turn * dt) }
-  const sp = Math.min(5.2, WALK + S.t * 0.008 + w.line.length * 0.012) * (w.rival ? 0.88 : 1)
+  const sp = Math.min(4.2, WALK + S.t * 0.0065 + w.line.length * 0.0095) * (w.rival ? 0.93 : 1)
   w.vx = Math.sin(w.face) * sp; w.vz = Math.cos(w.face) * sp
   w.px += w.vx * dt; w.pz += w.vz * dt
   for (let k = 0; k < 2; k++) { const h = obstacle(w.px, w.pz, 0.35); if (h) { const l = h.L2 || 1; w.px = h.o.x + h.dx / l * (h.o.r + 0.36); w.pz = h.o.z + h.dz / l * (h.o.r + 0.36) } }
@@ -523,7 +572,7 @@ function update(dt) {
       if (d.alertT <= 0) mover(d, tail.x, tail.z, d.K.run * (S.pace || 1), dt)
       if (Math.hypot(tail.x - d.x, tail.z - d.z) < 1.2) {
         w.line.push(d); d.st = 'line'
-        if (w === S) { if (S.line.length > S.best) { S.best = S.line.length; if (S.best % 10 === 0 || S.best === 5) S.snapAt = S.t + 0.1 } if (!S.sim) { setCount(); sfx('step', { vol: 0.22 }) } }
+        if (w === S) { if (heads(S) > S.best) { S.best = heads(S); if (S.best % 10 === 0 || S.best === 5) S.snapAt = S.t + 0.1 } if (!S.sim) { setCount(); if (d.kind === 'boss') { sfx('step', { vol: 0.7, rate: 0.55 }); setTimeout(() => sfx('step', { vol: 0.6, rate: 0.5 }), 180) } else sfx('step', { vol: 0.22 }) } }
       } else if (Math.hypot(w.px - d.x, w.pz - d.z) > d.K.notice * 4) { d.st = 'wander'; d.to = null }
     }
   }
@@ -541,6 +590,7 @@ function update(dt) {
   for (const w of S.rivals) if (!w.alive && S.t >= w.respawnT) { addRival(w.slot) }
   // 時間制限は無し。続くほど鹿が増え（出てくる間が短く・上限も上がる）、走ってくる鹿も速くなる
   S.pace = 1 + Math.min(0.7, S.t / 240)
+  if (S.t >= S.cosAt) { S.cosAt = 1e9; const [x, z] = freeSpot(7); addDeer('cos', x, z) }
   if (S.R() < dt / Math.max(0.3, 1.2 - S.t / 90) && S.deer.length < Math.min(380, 240 + S.t * 0.6)) spawn()
   if (!S.sim) {
     if (S.hintT > 0) { S.hintT -= dt; if (S.hintT <= 0) hint('') }
@@ -577,6 +627,7 @@ function render() {
       if (pool.tag && !pool.tag.hidden) { const q = project(camera, stage.cv, w.px, 2.3, w.pz); pool.tag.style.left = q.x + 'px'; pool.tag.style.top = q.y + 'px'; pool.tag.style.opacity = w.alive ? 1 : 0.4 }
     }
     for (const d of S.deer) {
+      if (d.cos) { drawCos(d, rdt); continue }
       const m = d.inst; if (!m) continue
       m.x = d.x; m.z = d.z
       // 列の鹿は歩くたびに少し跳ね、首を振る（一本の茶色い線に見えないように）
@@ -589,9 +640,9 @@ function render() {
       m.pose = d.st === 'mob' && !(d.sx > 0.3) ? 'eat' + (2 + Math.floor(S.t * 6 + d.ph) % 3) : d.st === 'join' && (d.perk = (d.perk || 0) - rdt) > 0 ? 'idle2' : moveSp > 2.6 ? 'run' + (Math.floor(d.ph * 1.6) % 8) : moveSp > 0.3 ? 'walk' + (Math.floor(d.ph * 3) % 8) : d.st === 'wander' ? 'eat' + (1 + Math.floor(S.t * 0.7 + d.ph) % 2) : 'idle'
     }
   }
-  if (S) markLines()
+  if (S) { markLines(); placeAntlers() }
   herd.update(); shadows.update(herd.deer); stage.render()
-  if (S && S.snapAt > 0 && S.t >= S.snapAt) { S.snapAt = -1; if (!S.over && S.line.length > (S.photoN || 0) * (S.photoSpot ? 1.4 : 1)) snapTop(null) }
+  if (S && S.snapAt > 0 && S.t >= S.snapAt) { S.snapAt = -1; if (!S.over && heads(S) > (S.photoN || 0) * (S.photoSpot ? 1.4 : 1)) snapTop(null) }
 }
 const dbg = loop(update, render)
 $('#start').addEventListener('click', () => { if (PEOPLE) start(); else { $('#start').disabled = true; peopleReady.then(() => { $('#start').disabled = false; start() }) } })
@@ -638,9 +689,10 @@ function sim(mode, seed, maxT = 1200) {
 }
 window.__sg = {
   dbg, get S() { return S }, sim, throwSenbei,
-  marks: () => { const m = new THREE.Matrix4(); collars.getMatrixAt(0, m); return [collars.count, bands.count, !!collars.instanceColor, m.elements.map(v => +v.toFixed(2)), collars.parent === scene] },
+  scr: kind => S.deer.filter(d => d.kind === kind).map(d => { const q = project(camera, stage.cv, d.x, 1, d.z); return [Math.round(q.x), Math.round(q.y), d.st] }),
+  put: (kind, x, z, toLine) => { const d = addDeer(kind, x, z); if (toLine) { d.st = 'join'; d.to = S; d.alertT = 0 } return S.deer.length },
   autoplay: (mode = 'avoid', seed = 1) => { if (S) S.bot = makeBot(mode, seed) },
   endNow: () => { if (S && !S.over) out('self') },
-  world: () => S ? { px: S.px, pz: S.pz, line: S.line.length, best: S.best, over: S.over, t: S.t, why: S.why, kos: S.kos, rivals: S.rivals.filter(r => r.alive).length } : null,
+  world: () => S ? { px: S.px, pz: S.pz, line: heads(S), best: S.best, over: S.over, t: S.t, why: S.why, kos: S.kos, rivals: S.rivals.filter(r => r.alive).length } : null,
 }
 window.__sgReady = true

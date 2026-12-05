@@ -314,7 +314,7 @@ function start(seed, opt = {}) {
   for (const r of RIVAL_POOL) { r.p.o.visible = false; r.ring.visible = false; if (r.tag) r.tag.hidden = true }
   seed = seed ?? (Date.now() & 0xffffff)
   S = { R: rng(seed), seed, t: 0, px: 0, pz: 6, vx: 0, vz: 0, face: Math.PI, deer: [], line: [], trail: [{ x: 0, z: 6, d: 0 }], td: 0, best: 0, over: false, sim: !!opt.sim, preview: !!opt.preview, inp: { x: 0, y: 0 }, grp: 0, spots: 0, spotSeen: {}, camx: 0, camz: 6, camd: 24, photo: null, photoCap: '', snapAt: -1, events: [], why: '', rivals: [], rivalN: 0, kos: 0, throws: 3, newT: 0 }
-  S.cosAt = S.R() < 0.6 ? 15 + S.R() * 45 : 1e9
+  S.cosAt = S.R() < 0.25 ? 15 + S.R() * 60 : 1e9   // 本人「稀に」: 4回に1回くらい
   for (const c of COS_POOL) c.o.visible = false
   for (let i = 0; i < 30; i++) spawn()
   if (opt.preview) {
@@ -539,7 +539,7 @@ function update(dt) {
       const fx = Math.sin(w.face), fz = Math.cos(w.face), tx = -nz, tz = nx, s = fx * tx + fz * tz >= 0 ? 1 : -1
       w.face = Math.atan2(tx * s - nx * 0.15, tz * s - nz * 0.15)
       // 柵に当たると、列の後ろの鹿が驚いて離れる（3頭か列の4分の1の多い方。柵に沿って歩くだけで安全にならないように）
-      if (!(w.wallT > S.t) && w.line.length) { w.wallT = S.t + 0.9; const lost = w.line.splice(Math.max(0, w.line.length - Math.max(3, Math.ceil(w.line.length * 0.25)))); for (const d of lost) { d.st = 'wander'; d.grace = 3; d.t = 0; d.excite = 2; const a = S.R() * 6.283; d.tx = clamp(d.x + Math.cos(a) * 2 - nx * 2, -ARENA + 2, ARENA - 2); d.tz = clamp(d.z + Math.sin(a) * 2 - nz * 2, -ARENA + 2, ARENA - 2); d.walk = true }
+      if (!(w.wallT > S.t) && w.line.length) { w.wallT = S.t + 0.9; const lost = w.line.splice(Math.max(0, w.line.length - Math.max(3, Math.ceil(w.line.length * 0.35)))); for (const d of lost) { d.st = 'wander'; d.grace = 3; d.t = 0; d.excite = 2; const a = S.R() * 6.283; d.tx = clamp(d.x + Math.cos(a) * 2 - nx * 2, -ARENA + 2, ARENA - 2); d.tz = clamp(d.z + Math.sin(a) * 2 - nz * 2, -ARENA + 2, ARENA - 2); d.walk = true }
         S.events.push(['wall', +S.t.toFixed(2), w === S ? 'me' : w.name, lost.length]) } } }
     for (const v of W) {
       if (hit) break

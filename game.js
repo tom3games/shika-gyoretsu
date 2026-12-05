@@ -160,6 +160,8 @@ const collars = new THREE.InstancedMesh(new THREE.TorusGeometry(0.12, 0.048, 6, 
 collars.count = 0; collars.frustumCulled = false; scene.add(collars)
 const bands = new THREE.InstancedMesh(new THREE.CircleGeometry(0.5, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthWrite: false }), 420)
 bands.count = 0; bands.frustumCulled = false; bands.renderOrder = 2; scene.add(bands)
+// 色の板は最初から作っておく（最初に列へ入った瞬間に色つきの描き方へ切り替わって固まらないように）
+collars.setColorAt(0, new THREE.Color(1, 1, 1)); bands.setColorAt(0, new THREE.Color(1, 1, 1))
 const FREE_COL = new THREE.Color(0.86, 0.84, 0.8)
 function markLines() {
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), sc = new THREE.Vector3(), col = new THREE.Color()
@@ -324,8 +326,9 @@ function start(seed, opt = {}) {
     for (let a = -2.2; a <= 1.57; a += 0.04) { const x = Math.cos(a) * 9, z = -3 + Math.sin(a) * 9; if (px !== null) dd += Math.hypot(x - px, z - pz); S.trail.push({ x, z, d: dd }); px = x; pz = z }
     const n = S.trail.length, a1 = S.trail[n - 2], a2 = S.trail[n - 1]
     S.td = dd; S.px = a2.x; S.pz = a2.z; S.face = Math.atan2(a2.x - a1.x, a2.z - a1.z); S.camx = S.px; S.camz = S.pz
-    placeLine(S); return
+    placeLine(S); setTimeout(warmSnap, 400); return
   }
+  warmSnap()
   for (let i = 0; i < RIVAL_SLOTS; i++) addRival(i)
   if (!S.sim) {
     Snd.init(); Snd.loop('amb', './snd/birds.mp3', 0.28); Snd.loop('wind', './snd/wind.mp3', 0.08)
@@ -374,7 +377,7 @@ function fillResult() {
   const r = S.result; if (!r) return
   $('#rtitle').textContent = T('rtitle'); $('#rcount').textContent = r.best; $('#rrank').textContent = L[lang].ranks[rankOf(r.best)]
   $('#rnote').textContent = L[lang].note(r.kos, fmtT(r.time), r.spots) + (S.cosIn ? '\n' + T('cosNote') : '')
-  if (S.photo) $('#rphoto').src = S.photo
+  finishPhoto().then(u => { if (u) $('#rphoto').src = u })
   $('#rcap').textContent = L[lang].cap(S.photoN || r.best, S.photoSpot ? L[lang].spots[S.photoSpot] : '')
 }
 // 記念写真: 列の先頭（観光客とせんべい）の少し前から斜めに見下ろし、列が奥へ続く構図。頭数を写真の中に大きく
@@ -385,23 +388,45 @@ function snapTop(spotId) {
   const mid = S.line[Math.min(n - 1, 8)]
   topCam.fov = 55; topCam.aspect = 1; topCam.updateProjectionMatrix()
   topCam.position.set(S.px + fx * 4.2 + fz * 1.2, 3.4, S.pz + fz * 4.2 - fx * 1.2); topCam.lookAt((S.px + mid.x) / 2, 0.6, (S.pz + mid.z) / 2)
-  const W = 640, rt = new THREE.WebGLRenderTarget(W, W), c = document.createElement('canvas'); c.width = c.height = W
+  // 遊んでいる途中に撮るので、描画を止めない: 下ごしらえの板は使い回し、画素は非同期で読み、JPEG にするのは結果の時だけ
+  // （2026-12-05 本人「繋がった瞬間に少し固まることある」。毎回の板作り・同期の読み出し・toDataURL が原因）
+  const W = 640, rt = snapRT || (snapRT = new THREE.WebGLRenderTarget(W, W))
   const fog = scene.fog; scene.fog = new THREE.Fog(fog.color, 40, 140)
   renderer.setRenderTarget(rt); renderer.render(scene, topCam); renderer.setRenderTarget(null); scene.fog = fog
-  const px = new Uint8Array(W * W * 4); renderer.readRenderTargetPixels(rt, 0, 0, W, W, px); rt.dispose()
+  const shot = { px: new Uint8Array(W * W * 4), n, ready: null }
+  S.photoN = heads(S); S.photoSpot = spotId || null; S.photo = null; S.shot = shot
+  shot.ready = renderer.readRenderTargetPixelsAsync ? renderer.readRenderTargetPixelsAsync(rt, 0, 0, W, W, shot.px).catch(() => renderer.readRenderTargetPixels(rt, 0, 0, W, W, shot.px)) : Promise.resolve(renderer.readRenderTargetPixels(rt, 0, 0, W, W, shot.px))
+}
+let snapRT = null
+// 写真の板と描き方の下ごしらえを、遊び始めの1回で済ませる（最初の写真＝5頭の瞬間に固まらないように）
+function warmSnap() {
+  if (snapRT) return
+  snapRT = new THREE.WebGLRenderTarget(640, 640)
+  topCam.fov = 55; topCam.aspect = 1; topCam.updateProjectionMatrix(); topCam.position.set(0, 3.4, 6); topCam.lookAt(0, 0.6, 0)
+  const fog = scene.fog; scene.fog = new THREE.Fog(fog.color, 40, 140)
+  renderer.setRenderTarget(snapRT); renderer.render(scene, topCam); renderer.setRenderTarget(null); scene.fog = fog
+  const px = new Uint8Array(4); if (renderer.readRenderTargetPixelsAsync) renderer.readRenderTargetPixelsAsync(snapRT, 0, 0, 1, 1, px).catch(() => {})
+}
+// 結果の時に写真を JPEG にする（遊んでいる間は作らない）
+async function finishPhoto() {
+  if (S.photo) return S.photo
+  const sh = S.shot; if (!sh) return null
+  await sh.ready
+  const W = 640, c = document.createElement('canvas'); c.width = c.height = W
   const g = c.getContext('2d'), img = g.createImageData(W, W)
-  for (let y = 0; y < W; y++) img.data.set(px.subarray((W - 1 - y) * W * 4, (W - y) * W * 4), y * W * 4)
+  for (let y = 0; y < W; y++) img.data.set(sh.px.subarray((W - 1 - y) * W * 4, (W - y) * W * 4), y * W * 4)
   g.putImageData(img, 0, 0)
   g.font = '900 120px "Hiragino Mincho ProN","Yu Mincho",serif'; g.textAlign = 'left'; g.lineJoin = 'round'
-  const txt = String(n), unit = lang === 'ja' ? '頭' : ' deer'
+  const txt = String(sh.n), unit = lang === 'ja' ? '頭' : ' deer'
   g.lineWidth = 14; g.strokeStyle = '#3b2810'; g.fillStyle = '#fff8e6'
   g.strokeText(txt, 30, W - 40); g.fillText(txt, 30, W - 40)
   const w = g.measureText(txt).width; g.font = '900 48px "Hiragino Mincho ProN",serif'; g.lineWidth = 8; g.strokeText(unit, 40 + w, W - 44); g.fillText(unit, 40 + w, W - 44)
-  S.photo = c.toDataURL('image/jpeg', 0.86); S.photoN = heads(S); S.photoSpot = spotId || null
+  if (S.shot !== sh) return S.photo
+  S.photo = c.toDataURL('image/jpeg', 0.86); return S.photo
 }
 $('#share').addEventListener('click', async () => {
   const url = location.origin + location.pathname, text = L[lang].share(S.result.best, S.result.kos)
-  try { if (S.photo && navigator.canShare) { const blob = await (await fetch(S.photo)).blob(), f = new File([blob], 'deer-parade.jpg', { type: 'image/jpeg' }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: text + ' ' + url }); return } } } catch (e) { if (e && e.name === 'AbortError') return }
+  try { await finishPhoto(); if (S.photo && navigator.canShare) { const blob = await (await fetch(S.photo)).blob(), f = new File([blob], 'deer-parade.jpg', { type: 'image/jpeg' }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: text + ' ' + url }); return } } } catch (e) { if (e && e.name === 'AbortError') return }
   window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank')
 })
 

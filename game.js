@@ -8,10 +8,10 @@ guards()
 // ---- 文言 ----
 const L = {
   ja: { sub: '鹿せんべいを持った観光客', name: '鹿の<br>大行列', k1: 'スティック', v1: '倒した向きへ曲がる。止まれない', k2: '行列', v2: '近くの鹿が後ろに一列でつく。長いほど良い', k3: 'アウト', v3: '自分の行列・ほかの観光客の行列・広場の柵にぶつかる', k4: 'せんべい', v4: '投げると、近くの観光客の列の後ろの鹿がこちらへ来る（3回）', k5: '倒す', v5: 'ほかの観光客が自分の列に当たると、その鹿が散って拾える', start: '歩きだす', lead: '鹿せんべいを持って歩くと、鹿が後ろに一列でついてくる。ほかの観光客の列と絡み合いながら、長い行列を作る', howT: '遊び方', ok: 'わかった', credit: '鹿・人の3D: Quaternius（CC0）。音: Wikimedia Commons ほか（CC0）。奈良の鹿は国の天然記念物。鹿せんべい以外は与えない。', tLeft: '倒した', tBest: '最長', tLine: '頭の行列', head: '頭', retry: 'もう一回', loading: '奈良公園へ',
-    hint: '画面のどこかを押して、曲がりたい向きへ倒す', near: 'ぶつかる', hitSelf: '自分の行列にぶつかった', hitWall: '柵にぶつかった', hitTourist: '観光客にぶつかった', hitPond: '池にはまりそうになった', spot: (n, k) => `${n}の前を${k}頭で通った`, spotWait: n => `${n}まで あと少し`, rtitle: '最長の行列', cap: (n, s) => s ? `${s}の前で ${n}頭` : `奈良公園で ${n}頭`, note: (k, t, s) => `倒した観光客 ${k}人・続いた時間 ${t}・名所の写真 ${s}枚`, rname: n => `観光客${n}`, ko: (n, k) => `${n}が倒れた（${k}頭が散った）`, hitLine: n => `${n}の行列にぶつかった`, hitHead: n => `${n}と正面からぶつかった`, stole: (n, k) => `せんべいを投げた。${n}の列から${k}頭`, noThrow: '近くに観光客の列が無い', newcomers: '新しい観光客が来た', cut: 'せんべい',
+    hint: '画面のどこかを押して、曲がりたい向きへ倒す', near: 'ぶつかる', hitSelf: '自分の行列にぶつかった', hitWall: '柵にぶつかった', hitTourist: '観光客にぶつかった', hitPond: '池にはまりそうになった', spot: (n, k) => `${n}の前を${k}頭で通った`, spotWait: n => `${n}まで あと少し`, rtitle: '最長の行列', cap: (n, s) => s ? `${s}の前で ${n}頭` : `奈良公園で ${n}頭`, note: (k, t, s) => `倒した観光客 ${k}人・続いた時間 ${t}・名所の写真 ${s}枚`, rname: n => `観光客${n}`, ko: (n, k) => `${n}が倒れた（${k}頭が散った）`, hitLine: n => `${n}の行列にぶつかった`, hitHead: n => `${n}と正面からぶつかった`, stole: (n, k) => `せんべいを投げた。${n}の列から${k}頭`, noThrow: '近くに観光客の列が無い', newcomer: n => `${n}が来た`, cut: 'せんべい',
     ranks: ['ひとりで散歩', 'ちょっとした行列', '参道の行列', '奈良公園名物', '鹿の大行列'], spots: { gate: '南大門', ukimi: '浮見堂', stall: 'せんべい売り場' }, share: (n, k) => `鹿せんべいを持って奈良公園を歩いたら、${n}頭の鹿が後ろに並んだ（観光客${k}人を倒した）`, group: '群れごとついてきた', kid: '子鹿が走ってきた', boss: 'ボス鹿が並んだ（列が太くなる）' },
   en: { sub: 'A tourist holding deer crackers', name: 'The Great<br>Deer Parade', k1: 'Stick', v1: 'Steer the way you push. You cannot stop.', k2: 'Parade', v2: 'Nearby deer line up behind you. Longer is better.', k3: 'Out', v3: 'Hit your own line, another tourist\'s line or the fence', k4: 'Cracker', v4: 'Throw one and deer at the back of a nearby line come to you (3 times)', k5: 'Knock out', v5: 'If another tourist walks into your line, their deer scatter for you to pick up', start: 'Start walking', lead: 'Walk with deer crackers and deer line up behind you. Weave around the other tourists\' lines and build the longest parade.', howT: 'How to play', ok: 'Got it', credit: '3D: Quaternius (CC0). Sounds: Wikimedia Commons etc. (CC0). Nara deer are protected; feed them deer crackers only.', tLeft: 'KOs', tBest: 'Best', tLine: 'deer in line', head: '', retry: 'Again', loading: 'To Nara Park',
-    hint: 'Press anywhere and push the way you want to turn', near: 'Watch out', hitSelf: 'You walked into your own line', hitWall: 'You hit the fence', hitTourist: 'You bumped into a tourist', hitPond: 'You nearly fell in the pond', spot: (n, k) => `Passed ${n} with ${k} deer`, spotWait: n => `Almost at ${n}`, rtitle: 'Longest parade', cap: (n, s) => s ? `${n} deer at ${s}` : `${n} deer in Nara Park`, note: (k, t, s) => `Tourists knocked out ${k} / Lasted ${t} / Landmark photos ${s}`, rname: n => `Tourist ${n}`, ko: (n, k) => `${n} is out (${k} deer scattered)`, hitLine: n => `You walked into ${n}'s line`, hitHead: n => `Head-on with ${n}`, stole: (n, k) => `Cracker thrown. ${k} deer from ${n}`, noThrow: 'No line close enough', newcomers: 'New tourists arrived', cut: 'Cracker',
+    hint: 'Press anywhere and push the way you want to turn', near: 'Watch out', hitSelf: 'You walked into your own line', hitWall: 'You hit the fence', hitTourist: 'You bumped into a tourist', hitPond: 'You nearly fell in the pond', spot: (n, k) => `Passed ${n} with ${k} deer`, spotWait: n => `Almost at ${n}`, rtitle: 'Longest parade', cap: (n, s) => s ? `${n} deer at ${s}` : `${n} deer in Nara Park`, note: (k, t, s) => `Tourists knocked out ${k} / Lasted ${t} / Landmark photos ${s}`, rname: n => `Tourist ${n}`, ko: (n, k) => `${n} is out (${k} deer scattered)`, hitLine: n => `You walked into ${n}'s line`, hitHead: n => `Head-on with ${n}`, stole: (n, k) => `Cracker thrown. ${k} deer from ${n}`, noThrow: 'No line close enough', newcomer: n => `${n} arrived`, cut: 'Cracker',
     ranks: ['A quiet walk', 'A small line', 'A path parade', 'Nara Park sight', 'The Great Deer Parade'], spots: { gate: 'Nandaimon', ukimi: 'Ukimido', stall: 'the cracker stand' }, share: (n, k) => `I walked through Nara Park with deer crackers and ${n} deer lined up behind me (${k} tourists knocked out).`, group: 'A whole herd joined', kid: 'A fawn came running', boss: 'The big stag joined (the line gets wider)' },
 }
 let lang = /^ja/.test(navigator.language || 'ja') ? 'ja' : 'en'
@@ -150,12 +150,15 @@ function spawn() {
   else if (r < 0.37) addDeer('boss', x, z)
   else addDeer('norm', x, z)
 }
+// 相手の観光客は常に2人（枠が2つ）。倒れたら少し間を置いて、その枠に新しい観光客が入る
+// 枠の動かし手 ctrl は 'ai'（この版はすべて AI）。オンライン版では人が入ると枠の ctrl を 'human' に差し替え、その人の向き（remoteAim）で動かす
+const RIVAL_SLOTS = 2, RESPAWN = 3
 // 相手の性格: 慎重（外周を回る）・攻め（前を横切ってくる）・食いしん坊（鹿の多い所へ突っ込む）
 const PERS = ['careful', 'cutter', 'glutton']
 function addRival(slot) {
   const a = S.R() * 6.283, x = Math.cos(a) * (ARENA - 3), z = Math.sin(a) * (ARENA - 3)
   const pool = RIVAL_POOL[slot]
-  const w = { rival: true, slot, name: 'ABCDE'[slot], col: pool.col, pers: PERS[(S.rivalN + slot) % 3], px: x, pz: z, face: Math.atan2(-x, -z), trail: [{ x, z, d: 0 }], td: 0, line: [], alive: true, best: 0, aim: Math.atan2(-x, -z), next: 0, q: [], R: rng(S.seed * 31 + S.rivalN * 7 + slot), orbit: a }
+  const w = { rival: true, ctrl: 'ai', remoteAim: null, slot, name: 'ABCDEFGHJKLMNPQRSTUVWXYZ'[S.rivalN % 24], col: pool.col, pers: PERS[(S.rivalN + slot) % 3], px: x, pz: z, face: Math.atan2(-x, -z), trail: [{ x, z, d: 0 }], td: 0, line: [], alive: true, best: 0, aim: Math.atan2(-x, -z), next: 0, q: [], R: rng(S.seed * 31 + S.rivalN * 7 + slot), orbit: a }
   S.rivals[slot] = w; S.rivalN++
   if (!S.sim) { pool.p.o.visible = true; pool.ring.visible = true; pool.p.play('Walk'); if (!pool.tag) { pool.tag = document.createElement('div'); pool.tag.className = 'rtag'; pool.tag.style.background = '#' + new THREE.Color(pool.col).getHexString() + 'dd'; $('#app').appendChild(pool.tag) } pool.tag.textContent = L[lang].rname(w.name); pool.tag.hidden = false }
   return w
@@ -177,7 +180,7 @@ function start(seed, opt = {}) {
     S.td = dd; S.px = a2.x; S.pz = a2.z; S.face = Math.atan2(a2.x - a1.x, a2.z - a1.z); S.camx = S.px; S.camz = S.pz
     placeLine(S); return
   }
-  for (let i = 0; i < 3; i++) addRival(i)
+  for (let i = 0; i < RIVAL_SLOTS; i++) addRival(i)
   if (!S.sim) {
     Snd.init(); Snd.loop('amb', './snd/birds.mp3', 0.28); Snd.loop('wind', './snd/wind.mp3', 0.08)
     show('none'); for (const id of ['#hud', '#pad', '#count', '#throw']) $(id).hidden = false; $('#topbtn').hidden = true
@@ -200,7 +203,7 @@ function rivalDown(w, why, by) {
     const pool = RIVAL_POOL[w.slot]; pool.p.play('HitRecieve'); setTimeout(() => { if (!w.alive && S && S.rivals[w.slot] === w) { pool.p.o.visible = false; pool.ring.visible = false; if (pool.tag) pool.tag.hidden = true } }, 1400)
     if (by === S) { msg(L[lang].ko(L[lang].rname(w.name), n), 1300); sfx('ok', { vol: 0.5 }) } setCount()
   }
-  if (S.rivals.every(r => !r.alive)) S.newT = S.t + 2.5
+  w.respawnT = S.t + RESPAWN
 }
 // 自分の終わり: 鹿たちがせんべいを持った人に群がる（暗くしない・止めない）
 function out(why, by) {
@@ -375,7 +378,7 @@ function update(dt) {
   const mag = Math.min(1, Math.hypot(S.inp.x, S.inp.y))
   walk(S, dt, mag > 0.25 ? Math.atan2(S.inp.x, S.inp.y) : null)
   // 相手
-  for (const w of S.rivals) if (w.alive) { rivalThink(w); walk(w, dt, w.aim) }
+  for (const w of S.rivals) if (w.alive) { if (w.ctrl === 'ai') rivalThink(w); walk(w, dt, w.ctrl === 'ai' ? w.aim : w.remoteAim) }
   for (const w of walkers()) placeLine(w)
   // ぶつかり: 頭が柵・自分の列（先頭3頭は除く）・ほかの人の列に当たったら、その人が倒れる。頭どうしは列の短い方が倒れる
   let close = 99
@@ -430,8 +433,8 @@ function update(dt) {
     }
     sp.inside = inside
   }
-  // 相手が全員倒れたら、新しい観光客が入ってくる
-  if (S.newT && S.t >= S.newT) { S.newT = 0; const n = 3 + (S.rivalN >= 8 ? 1 : 0); for (let i = 0; i < n; i++) addRival(i); if (!S.sim) msg(T('newcomers'), 1200) }
+  // 倒れた枠には、少し間を置いて新しい観光客が入ってくる（相手はいつも2人）
+  for (const w of S.rivals) if (!w.alive && S.t >= w.respawnT) { const nw = addRival(w.slot); if (!S.sim) msg(L[lang].newcomer(L[lang].rname(nw.name)), 1100) }
   // 時間制限は無し。続くほど鹿が増え（出てくる間が短く・上限も上がる）、走ってくる鹿も速くなる
   S.pace = 1 + Math.min(0.7, S.t / 240)
   if (S.R() < dt / Math.max(0.3, 1.2 - S.t / 90) && S.deer.length < Math.min(380, 240 + S.t * 0.6)) spawn()

@@ -53,7 +53,7 @@
 .topbtn{position:fixed;z-index:7;top:max(12px,env(safe-area-inset-top));right:12px;display:flex;gap:8px}
 .topbtn button{appearance:none;border:0;width:44px;height:36px;border-radius:6px;background:#2b211899;color:#fff8e6;font:700 13px/1 sans-serif;padding:0}
 .topbtn svg{width:20px;height:20px;display:block;margin:auto}
-.photo{margin:10px auto 0;width:min(70vw,270px);background:#fbf7ee;padding:8px 8px 22px;box-shadow:0 6px 16px #0007;transform:rotate(-2deg);position:relative}
+.photo{margin:10px auto 0;width:min(58vw,220px);background:#fbf7ee;padding:8px 8px 22px;box-shadow:0 6px 16px #0007;transform:rotate(-2deg);position:relative}
 .photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#9aa86a}
 .photo span{position:absolute;left:0;right:0;bottom:5px;font:700 11px/1 sans-serif;color:#7a6a50;letter-spacing:.08em}
 .rrow{display:flex;gap:10px;align-items:center;justify-content:center;width:100%}
@@ -61,7 +61,8 @@
 .xbtn svg{width:24px;height:24px}
 #result .big{font-size:clamp(64px,21vw,104px)}
 .note{margin:6px 0 0}
-@media (max-height:700px){.photo{width:min(52vw,190px)}#result .big{font-size:58px}.legend{font-size:13px;gap:5px 8px}}
+@media (max-height:780px){.photo{width:min(44vw,165px)}#result .big{font-size:56px}}
+@media (max-height:700px){.photo{width:min(36vw,128px)}#result .big{font-size:48px}.legend{font-size:13px;gap:5px 8px}}
 </style>
 </head><body>
 <main id="app">
@@ -104,6 +105,6 @@ setTimeout(function(){if(window.__sgReady)return;var d=document.createElement('d
 </script>
 <script src="sfx.js?v=1"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="game.js?v=10"></script>
+<script type="module" src="game.js?v=11"></script>
 <script src="support.js?v=1" data-ja="鹿せんべい" data-en="deer crackers" data-ko="사슴 센베이"></script>
 </body></html>

@@ -220,11 +220,11 @@ const sfx = (n, o) => { if (S && !S.sim) Snd.play(n, o) }
 // 普通・子鹿（速く走ってくる・小さく白っぽい）・群れ（4〜5頭がまとめてつく。そのぶん曲がりにくい）・ボス（まれに出る普通の2倍の角のオス。3頭分に数える。列が太くなり、当たりやすい）
 // コスプレの人（鹿の着ぐるみの人。1回の遊びで出るかどうか。1頭分）
 const KIND = {
-  norm: { notice: 4.6, run: 3.8, s: 1.18, r: 0.42, col: null },
-  kid: { notice: 6.5, run: 6.0, s: 0.82, r: 0.34, col: [1.25, 1.18, 1.05] },
-  herd: { notice: 4.2, run: 3.4, s: 1.12, r: 0.42, col: [0.95, 0.88, 0.8] },
-  boss: { notice: 4.0, run: 3.0, s: 2.35, r: 0.95, col: [0.78, 0.66, 0.55] },
-  cos: { notice: 4.4, run: 3.6, s: 1.18, r: 0.42, col: null },
+  norm: { notice: 3.5, run: 3.0, s: 1.18, r: 0.42, col: null },
+  kid: { notice: 5.0, run: 4.8, s: 0.82, r: 0.34, col: [1.25, 1.18, 1.05] },
+  herd: { notice: 3.2, run: 2.7, s: 1.12, r: 0.42, col: [0.95, 0.88, 0.8] },
+  boss: { notice: 3.0, run: 2.4, s: 2.35, r: 0.95, col: [0.78, 0.66, 0.55] },
+  cos: { notice: 3.4, run: 2.9, s: 1.18, r: 0.42, col: null },
 }
 let S = null
 function addDeer(kind, x, z, grp = 0) {
@@ -316,7 +316,7 @@ function start(seed, opt = {}) {
   S = { R: rng(seed), seed, t: 0, px: 0, pz: 6, vx: 0, vz: 0, face: Math.PI, deer: [], line: [], trail: [{ x: 0, z: 6, d: 0 }], td: 0, best: 0, over: false, sim: !!opt.sim, preview: !!opt.preview, inp: { x: 0, y: 0 }, grp: 0, spots: 0, spotSeen: {}, camx: 0, camz: 6, camd: 24, photo: null, photoCap: '', snapAt: -1, events: [], why: '', rivals: [], rivalN: 0, kos: 0, throws: 3, newT: 0 }
   S.cosAt = S.R() < 0.25 ? 15 + S.R() * 60 : 1e9   // 本人「稀に」: 4回に1回くらい
   for (const c of COS_POOL) c.o.visible = false
-  for (let i = 0; i < 30; i++) spawn()
+  for (let i = 0; i < 20; i++) spawn()
   if (opt.preview) {
     // タイトルの見本: 観光客の後ろに、きれいな弧で続く行列
     for (let i = 0; i < 16; i++) { const d = S.deer[i]; S.line.push(d); d.st = 'line' }
@@ -591,7 +591,8 @@ function update(dt) {
   // 時間制限は無し。続くほど鹿が増え（出てくる間が短く・上限も上がる）、走ってくる鹿も速くなる
   S.pace = 1 + Math.min(0.7, S.t / 240)
   if (S.t >= S.cosAt) { S.cosAt = 1e9; const [x, z] = freeSpot(7); addDeer('cos', x, z) }
-  if (S.R() < dt / Math.max(0.3, 1.2 - S.t / 90) && S.deer.length < Math.min(380, 240 + S.t * 0.6)) spawn()
+  // 2026-12-05 本人「鹿が集まる速度が早すぎる。列が簡単に長くなる」→ 気づく距離・走る速さ・出てくる間隔をゆるめた
+  if (S.R() < dt / Math.max(0.6, 2.0 - S.t / 120) && S.deer.length < Math.min(380, 240 + S.t * 0.6)) spawn()
   if (!S.sim) {
     if (S.hintT > 0) { S.hintT -= dt; if (S.hintT <= 0) hint('') }
     const nx = SPOTS.find(sp => Math.hypot(S.px - sp.x, S.pz - sp.z) < sp.r + 6 && !(S.spotSeen[sp.id] > S.t - 20))

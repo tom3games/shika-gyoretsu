@@ -23,7 +23,7 @@ for (const [name, bt, opts] of [['chromium', chromium, {}], ['webkit', webkit, {
   await p.evaluate(() => window.__sg.endNow()); await p.waitForSelector('#result:not([hidden])', { timeout: 10000 })
   out.push(`${name}: line=${w.line} t=${w.t.toFixed(1)}`)
   await p.screenshot({ path: `shots/live-${name}.png` })
-  const og = await p.evaluate(async () => { const r = await fetch(document.querySelector('meta[property="og:image"]').content); return r.status + ' ' + r.headers.get('content-type') })
+  const og = await p.evaluate(async nomove => { const u = document.querySelector('meta[property="og:image"]').content; const r = await fetch(nomove ? u.replace('https://tom3games.com/play/', 'https://tom3games.github.io/') : u); return r.status + ' ' + r.headers.get('content-type') }, !!process.env.NOMOVE)
   out.push(`${name}: og=${og} errors=${errs.length ? errs.join(' | ') : 'none'}`)
   await b.close()
 }

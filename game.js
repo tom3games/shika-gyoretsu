@@ -81,8 +81,9 @@ const herd = new Herd(scene, baked, 420)
 const shadows = addShadows(scene, 420)
 const gl = new GLTFLoader()
 const loadGLB = url => fetch(url).then(r => r.arrayBuffer()).then(ab => new Promise((ok, ng) => gl.parse(ab, url.replace(/[^/]*$/, ''), ok, ng)))
-const [manG, womanG] = await Promise.all([loadGLB('./assets/people/man.glb'), loadGLB('./assets/people/woman.glb')])
-const PEOPLE = [manG, womanG].map(g => { const bb = new THREE.Box3().setFromObject(g.scene), sz = new THREE.Vector3(); bb.getSize(sz); g.scene.traverse(o => { if (o.isMesh) o.frustumCulled = false }); return { g, sc: 1.7 / sz.y, clips: Object.fromEntries(g.animations.map(a => [a.name, a])) } })
+// 人の3D（約1.7MB）は、鹿と広場が出た後に裏で読む（最初の表示を速く）。はじめるを押した時に届いていなければ待つ
+let PEOPLE = null
+const mkPeople = gs => gs.map(g => { const bb = new THREE.Box3().setFromObject(g.scene), sz = new THREE.Vector3(); bb.getSize(sz); g.scene.traverse(o => { if (o.isMesh) o.frustumCulled = false }); return { g, sc: 1.7 / sz.y, clips: Object.fromEntries(g.animations.map(a => [a.name, a])) } })
 function person(who) {
   const P = PEOPLE[who], o = skClone(P.g.scene); o.scale.setScalar(P.sc); scene.add(o)
   const mixer = new THREE.AnimationMixer(o), acts = {}; for (const n of ['Idle', 'Walk', 'Wave', 'HitRecieve']) if (P.clips[n]) acts[n] = mixer.clipAction(P.clips[n])
@@ -96,10 +97,13 @@ function bundle() {
   const line = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.32, 0.03), lam(0xb3392b)); line.position.y = 0.13; g.add(line)
   return g
 }
-const me = person(0)
-const hand = me.o.getObjectByName('Wrist.R') || me.o.getObjectByName('LowerArm.R')
-const bun = bundle(); bun.rotation.x = Math.PI / 2
-if (hand) { const s = 1 / me.o.scale.x; bun.scale.setScalar(s * 1.5); bun.position.set(0, 0.12 * s, 0); hand.add(bun) } else { bun.position.set(0.3, 1.1, 0.2); me.o.add(bun) }
+let me = null
+function makeMe() {
+  me = person(0)
+  const hand = me.o.getObjectByName('Wrist.R') || me.o.getObjectByName('LowerArm.R')
+  const bun = bundle(); bun.rotation.x = Math.PI / 2
+  if (hand) { const s = 1 / me.o.scale.x; bun.scale.setScalar(s * 1.5); bun.position.set(0, 0.12 * s, 0); hand.add(bun) } else { bun.position.set(0.3, 1.1, 0.2); me.o.add(bun) }
+}
 // ---- ほかの観光客（自動で歩く相手）: 服の色と名札で見分ける ----
 const RIVAL_COL = [0xc0392b, 0x2e6da4, 0x3a8a4a, 0x7d4a9e, 0xd9822b]
 const KEEP_MAT = /Skin|Hair|Eye|Eyebrow/i
@@ -111,8 +115,9 @@ const ringGeo = new THREE.RingGeometry(0.5, 0.66, 24).rotateX(-Math.PI / 2)
 function groundRing(col) { const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.8, depthWrite: false })); m.position.y = 0.04; scene.add(m); return m }
 const meRing = groundRing(0xfff1b0)
 // 相手の見た目は使い回す（人数ぶん作っておき、倒れたら隠す）
-const RIVAL_POOL = RIVAL_COL.map((col, i) => { const p = person(i % 2 ? 0 : 1); dress(p.o, col); const b2 = bundle(); const h2 = p.o.getObjectByName('Wrist.R'); if (h2) { const s2 = 1 / p.o.scale.x; b2.scale.setScalar(s2 * 1.5); b2.position.set(0, 0.12 * s2, 0); b2.rotation.x = Math.PI / 2; h2.add(b2) } p.o.visible = false; return { p, col, ring: groundRing(col), tag: null } })
-for (const r of RIVAL_POOL) r.ring.visible = false
+let RIVAL_POOL = []
+const makePool = () => RIVAL_COL.map((col, i) => { const p = person(i % 2 ? 0 : 1); dress(p.o, col); const b2 = bundle(); const h2 = p.o.getObjectByName('Wrist.R'); if (h2) { const s2 = 1 / p.o.scale.x; b2.scale.setScalar(s2 * 1.5); b2.position.set(0, 0.12 * s2, 0); b2.rotation.x = Math.PI / 2; h2.add(b2) } p.o.visible = false; return { p, col, ring: groundRing(col), tag: null } })
+const peopleReady = Promise.all([loadGLB('./assets/people/man.glb'), loadGLB('./assets/people/woman.glb')]).then(gs => { PEOPLE = mkPeople(gs); makeMe(); RIVAL_POOL = makePool(); for (const r of RIVAL_POOL) r.ring.visible = false })
 
 // ---- 音 ----
 Snd.def({ ok: './snd/ok.mp3', ng: './snd/ng.mp3', step: ['./snd/step1.mp3', './snd/step2.mp3'], crunch: ['./snd/e_crunch1.mp3', './snd/e_crunch2.mp3', './snd/e_crunch3.mp3'], bonk: './snd/e_bonk.mp3' })
@@ -158,7 +163,7 @@ const PERS = ['careful', 'cutter', 'glutton']
 function addRival(slot) {
   const a = S.R() * 6.283, x = Math.cos(a) * (ARENA - 3), z = Math.sin(a) * (ARENA - 3)
   const pool = RIVAL_POOL[slot]
-  const w = { rival: true, ctrl: 'ai', remoteAim: null, slot, name: 'ABCDEFGHJKLMNPQRSTUVWXYZ'[S.rivalN % 24], col: pool.col, pers: PERS[(S.rivalN + slot) % 3], px: x, pz: z, face: Math.atan2(-x, -z), trail: [{ x, z, d: 0 }], td: 0, line: [], alive: true, best: 0, aim: Math.atan2(-x, -z), next: 0, q: [], R: rng(S.seed * 31 + S.rivalN * 7 + slot), orbit: a }
+  const w = { rival: true, ctrl: 'ai', remoteAim: null, slot, name: 'ABCDEFGHJKLMNPQRSTUVWXYZ'[S.rivalN % 24], col: RIVAL_COL[slot], pers: PERS[(S.rivalN + slot) % 3], px: x, pz: z, face: Math.atan2(-x, -z), trail: [{ x, z, d: 0 }], td: 0, line: [], alive: true, best: 0, aim: Math.atan2(-x, -z), next: 0, q: [], R: rng(S.seed * 31 + S.rivalN * 7 + slot), orbit: a }
   S.rivals[slot] = w; S.rivalN++
   if (!S.sim) { pool.p.o.visible = true; pool.ring.visible = true; pool.p.play('Walk'); if (!pool.tag) { pool.tag = document.createElement('div'); pool.tag.className = 'rtag'; pool.tag.style.background = '#' + new THREE.Color(pool.col).getHexString() + 'dd'; $('#app').appendChild(pool.tag) } pool.tag.textContent = L[lang].rname(w.name); pool.tag.hidden = false }
   return w
@@ -216,7 +221,7 @@ function out(why, by) {
   window.__sgResult = S.result
   if (S.sim) return
   sfx('ng', { vol: 0.6 }); sfx('crunch', { vol: 0.7 })
-  me.play('HitRecieve')
+  if (me) me.play('HitRecieve')
   for (const id of ['#pad', '#stick', '#throw']) $(id).hidden = true; warn(''); hint('')
   msg(why === 'self' ? T('hitSelf') : why === 'line' ? L[lang].hitLine(L[lang].rname(by.name)) : why === 'head' ? L[lang].hitHead(L[lang].rname(by.name)) : T('hitWall'), 1800)
   setTimeout(() => { $('#hud').hidden = true; $('#count').hidden = true; for (const r of RIVAL_POOL) if (r.tag) r.tag.hidden = true; fillResult(); show('result'); $('#topbtn').hidden = false }, 2000)
@@ -285,7 +290,7 @@ function throwSenbei() {
   const k = Math.min(best.line.length, 3 + Math.floor(best.line.length / 4)), took = best.line.splice(best.line.length - k)
   for (const d of took) { d.st = 'join'; d.to = S; d.alertT = 0.1 }
   S.throws--; S.events.push(['throw', +S.t.toFixed(2), best.name, k])
-  if (!S.sim) { me.play('Wave'); S.waveT = 0.7; msg(L[lang].stole(L[lang].rname(best.name), k), 1100); sfx('crunch', { vol: 0.5 }); setCount() }
+  if (!S.sim) { if (me) me.play('Wave'); S.waveT = 0.7; msg(L[lang].stole(L[lang].rname(best.name), k), 1100); sfx('crunch', { vol: 0.5 }); setCount() }
   return true
 }
 
@@ -463,9 +468,7 @@ function render() {
     const want = clamp(25 + S.line.length * 0.1, 25, 34), k = 0.55 + 0.25 * clamp(1 - S.line.length / 60, 0, 1)
     S.camd += (want - S.camd) * 0.03; S.camx += (S.px * k - S.camx) * 0.08; S.camz += (S.pz * k - S.camz) * 0.08
     camera.position.set(S.camx, S.camd * 0.95, S.camz + S.camd * 0.45); camera.lookAt(S.camx, 0, S.camz - 1)
-    me.o.position.set(S.px, 0, S.pz); me.o.rotation.y = S.face
-    if (!S.over && !(S.waveT > 0)) me.play('Walk')
-    me.mixer.update(rdt)
+    if (me) { me.o.position.set(S.px, 0, S.pz); me.o.rotation.y = S.face; if (!S.over && !(S.waveT > 0)) me.play('Walk'); me.mixer.update(rdt) }
     meRing.position.set(S.px, 0.04, S.pz); meRing.visible = !S.preview
     for (const w of S.rivals) {
       if (!w) continue
@@ -486,7 +489,7 @@ function render() {
   if (S && S.snapAt > 0 && S.t >= S.snapAt) { S.snapAt = -1; if (!S.over && S.line.length > (S.photoN || 0) * (S.photoSpot ? 1.4 : 1)) snapTop(null) }
 }
 const dbg = loop(update, render)
-$('#start').addEventListener('click', () => start())
+$('#start').addEventListener('click', () => { if (PEOPLE) start(); else { $('#start').disabled = true; peopleReady.then(() => { $('#start').disabled = false; start() }) } })
 $('#howBtn').addEventListener('click', () => { $('#how').hidden = false })
 $('#howClose').addEventListener('click', () => { $('#how').hidden = true })
 $('#bAgain').addEventListener('click', () => { Snd.init(); start() })

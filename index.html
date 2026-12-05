@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<script id="ghMove">if(location.hostname==='tom3games.github.io'){location.replace('https://tom3games.com/play/shika-gyoretsu/'+location.search+location.hash)}</script>
+<link rel="canonical" href="https://tom3games.com/play/shika-gyoretsu/">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>鹿の大行列｜奈良公園の鹿がついてくるスマホの鹿ゲーム</title>
+<meta name="description" content="鹿せんべいを持って奈良公園の広場を歩くと、鹿が後ろに一列でついてくる。長いほど良いが、自分の行列にぶつかったり立ち止まると群がられて終わり。無料・ダウンロードなしでスマホから遊べる鹿のゲーム。">
+<meta property="og:title" content="鹿の大行列">
+<meta property="og:description" content="鹿せんべいを持って歩くと、奈良公園の鹿が後ろに一列でついてくる。自分の行列にぶつかったら群がられて終わり。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tom3games.com/play/shika-gyoretsu/">
+<meta property="og:image" content="https://tom3games.com/play/shika-gyoretsu/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="base.css?v=1">
+<style>
+#pad{position:fixed;inset:0;z-index:3;touch-action:none}
+#stick{position:fixed;z-index:4;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;background:#1a140c33;box-shadow:inset 0 0 0 3px #fff8e688;pointer-events:none}
+#stick i{position:absolute;left:37px;top:37px;width:50px;height:50px;border-radius:50%;background:#fff8e6dd;box-shadow:0 3px 0 #5a3d17aa}
+/* 頭数: 大きく */
+#count{position:fixed;z-index:4;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);pointer-events:none;text-align:center;color:#fff8e6;text-shadow:0 2px 0 #4a3424,0 0 12px #0009;font-weight:900;line-height:1}
+#count b{display:block;font-size:64px;letter-spacing:-.02em}
+#count span{font-size:14px;letter-spacing:.2em}
+#count small{display:block;margin-top:4px;font-size:12px;letter-spacing:.1em;color:#ffe9b3;min-height:12px}
+.hud .ema{min-width:76px}
+#throw{position:fixed;z-index:6;right:14px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + var(--inapp-bot,0px));width:84px;height:84px;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 38% 32%,#f6efdc,#e0d2ae 62%,#bfae85);box-shadow:0 5px 0 #7a6a48,0 9px 16px #0006;touch-action:none;font:900 12px/1.2 sans-serif;color:#4a3210}
+#throw svg{display:block;width:36px;height:36px;margin:4px auto 0}
+#throw b{position:absolute;right:-2px;top:-4px;min-width:26px;height:26px;border-radius:13px;background:#b3392b;color:#fff8e6;font:900 15px/26px sans-serif}
+#throw:disabled{filter:grayscale(1) brightness(.75)}
+.rtag{position:fixed;z-index:4;pointer-events:none;transform:translate(-50%,-100%);font:900 11px/1 sans-serif;color:#fff;padding:3px 6px;border-radius:3px;white-space:nowrap}
+#warn{position:fixed;z-index:5;left:0;right:0;top:34%;text-align:center;pointer-events:none;font-weight:900;font-size:22px;letter-spacing:.12em;color:#fff8e6;text-shadow:0 2px 0 #b3392b,0 0 10px #000a;opacity:0;transition:opacity .15s}
+#warn.on{opacity:1}
+#msg{position:fixed;z-index:6;left:0;right:0;top:26%;text-align:center;font-weight:900;font-size:26px;letter-spacing:.1em;color:#fff8e6;text-shadow:0 2px 0 #5a3d17,0 0 14px #000a;pointer-events:none;opacity:0;transition:opacity .2s}
+#msg.on{opacity:1}
+#msg small{display:block;font-size:14px;margin-top:6px;letter-spacing:.06em}
+#hint{position:fixed;z-index:6;left:0;right:0;text-align:center;bottom:calc(max(22px,env(safe-area-inset-bottom)) + var(--inapp-bot,0px) + 100px);font-weight:900;font-size:15px;letter-spacing:.06em;color:#fff8e6;text-shadow:0 1px 6px #000c;pointer-events:none;line-height:1.6}
+.qbtn{appearance:none;border:0;width:58px;height:58px;border-radius:50%;background:#2b2118cc;color:#fff8e6;font:900 26px/1 sans-serif;flex:none}
+.howov{position:fixed;inset:0;z-index:20;background:#1a140ccc;display:flex;align-items:center;justify-content:center;padding:20px}
+.howbox{background:#2b2118;border-radius:10px;padding:18px 16px 16px;max-width:360px;width:100%;text-align:center;box-shadow:0 8px 24px #000a}
+.howbox h2{margin:0 0 4px;color:#ffe9b3;font-size:18px;letter-spacing:.2em}
+.howbox .legend{margin-bottom:14px}
+.legend{margin:14px auto 0;display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:center;max-width:19em;text-align:left;font-size:14px;line-height:1.45;color:#fff8e6;text-shadow:0 1px 5px #2a1d0a}
+.legend b{display:inline-block;min-width:4.6em;padding:3px 7px;border-radius:4px;background:#2b2118cc;font-size:12px;letter-spacing:.06em;text-align:center}
+.topbtn{position:fixed;z-index:7;top:max(12px,env(safe-area-inset-top));right:12px;display:flex;gap:8px}
+.topbtn button{appearance:none;border:0;width:44px;height:36px;border-radius:6px;background:#2b211899;color:#fff8e6;font:700 13px/1 sans-serif;padding:0}
+.topbtn svg{width:20px;height:20px;display:block;margin:auto}
+.photo{margin:10px auto 0;width:min(70vw,270px);background:#fbf7ee;padding:8px 8px 22px;box-shadow:0 6px 16px #0007;transform:rotate(-2deg);position:relative}
+.photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#9aa86a}
+.photo span{position:absolute;left:0;right:0;bottom:5px;font:700 11px/1 sans-serif;color:#7a6a50;letter-spacing:.08em}
+.rrow{display:flex;gap:10px;align-items:center;justify-content:center;width:100%}
+.xbtn{appearance:none;border:0;width:58px;height:58px;border-radius:12px;background:#111;display:flex;align-items:center;justify-content:center;flex:none}
+.xbtn svg{width:24px;height:24px}
+#result .big{font-size:clamp(64px,21vw,104px)}
+.note{margin:6px 0 0}
+@media (max-height:700px){.photo{width:min(52vw,190px)}#result .big{font-size:58px}.legend{font-size:13px;gap:5px 8px}}
+</style>
+</head><body>
+<main id="app">
+<canvas id="cv"></canvas>
+<div id="pad" hidden></div>
+<div id="stick" hidden><i></i></div>
+<div class="hud" id="hud" hidden>
+ <div class="ema"><span data-t="tLeft">倒した</span><b id="kos">0</b></div>
+ <div class="ema"><span data-t="tBest">最長</span><b id="best">0</b></div>
+</div>
+<div id="count" hidden><b id="cnum">0</b><span data-t="tLine">頭の行列</span><small id="spot"></small></div>
+<button id="throw" hidden aria-label="せんべいを投げる"><svg viewBox="0 0 40 40"><circle cx="20" cy="18" r="12" fill="#d9b36a" stroke="#7a5320" stroke-width="2"/><rect x="17" y="6" width="6" height="24" fill="#f4ecd8"/><rect x="19.2" y="6" width="1.6" height="24" fill="#b3392b"/></svg><span data-t="cut">せんべい</span><b>3</b></button>
+<div id="warn"></div>
+<div id="msg"></div>
+<div id="hint" hidden></div>
+<div class="topbtn" id="topbtn"><button id="lang" aria-label="language">EN</button><button id="mute" aria-label="sound"><svg viewBox="0 0 24 24" fill="none" stroke="#fff8e6" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff8e6"/><path id="mutewave" d="M16 8c2 2 2 6 0 8M19 5c4 4 4 10 0 14"/></svg></button></div>
+<section id="title" class="screen dim">
+ <div class="title-top"><h1><small data-t="sub">鹿せんべいを持った観光客</small><span data-t="name">鹿の<br>大行列</span></h1>
+ <p class="lead" data-t="lead">鹿せんべいを持って歩くと、鹿が後ろに一列でついてくる。自分の行列にぶつかったら終わり</p></div>
+ <div class="bottom"><div class="rrow"><button class="sen" id="start" data-t="start">歩きだす</button><button class="qbtn" id="howBtn" aria-label="遊び方">?</button></div><p class="credit" data-t="credit">鹿・人の3D: Quaternius（CC0）。音: Wikimedia Commons ほか（CC0）。奈良の鹿は国の天然記念物。鹿せんべい以外は与えない。</p></div>
+</section>
+<div id="how" class="howov" hidden><div class="howbox"><h2 data-t="howT">遊び方</h2><div class="legend">
+  <b data-t="k1">スティック</b><span data-t="v1">触った所から、なぞった向きへ歩く</span>
+  <b data-t="k2">行列</b><span data-t="v2">近くの鹿が後ろに一列でつく。長いほど良い</span>
+  <b data-t="k3">アウト</b><span data-t="v3">自分の行列にぶつかる・立ち止まると群がられる</span>
+   <b data-t="k4">せんべい</b><span data-t="v4">投げると、近くの観光客の列の後ろの鹿がこちらへ来る（3回）</span>
+  <b data-t="k5">倒す</b><span data-t="v5">ほかの観光客が自分の列に当たると、その鹿が散って拾える</span>
+ </div><button class="sen sub" id="howClose" data-t="ok">わかった</button></div></div>
+<section id="result" class="screen dim" hidden>
+ <div class="title-top" style="margin-top:3svh"><p class="rtitle" id="rtitle">最長の行列</p><p class="big"><span id="rcount">0</span><small data-t="head">頭</small></p><div class="rank" id="rrank"></div><p class="note" id="rnote"></p>
+ <div class="photo"><img id="rphoto" alt=""><span id="rcap"></span></div></div>
+ <div class="bottom"><div class="rrow"><button class="sen" id="bAgain" data-t="retry">もう一回</button><button class="xbtn" id="share" aria-label="X"><svg viewBox="0 0 24 24"><path fill="#fff" d="M18.2 2.5h3.4l-7.4 8.4 8.7 11.6h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.5h7l4.8 6.4zm-1.2 18h1.9L7 4.4H5z"/></svg></button></div></div>
+</section>
+<div id="load"><span data-t="loading">奈良公園へ</span><i><b></b></i></div>
+</main>
+<script>
+(function(){var errs=[];window.addEventListener('error',function(e){errs.push((e.message||'error')+' @'+(e.filename||'')+':'+(e.lineno||''))});window.addEventListener('unhandledrejection',function(e){errs.push('reject: '+(e.reason&&e.reason.message||e.reason))});
+setTimeout(function(){var l=document.getElementById('load');if(l)l.hidden=true},12000);
+setTimeout(function(){if(window.__sgReady)return;var d=document.createElement('div');d.id='boot-err';d.textContent='起動できませんでした\n'+(errs.join('\n')||'(no error)')+'\n'+navigator.userAgent;document.body.appendChild(d)},14000)})();
+</script>
+<script src="sfx.js?v=1"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module" src="game.js?v=1"></script>
+<script src="support.js?v=1" data-ja="鹿せんべい" data-en="deer crackers" data-ko="사슴 센베이"></script>
+</body></html>

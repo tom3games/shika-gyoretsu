@@ -2,7 +2,7 @@
 // 鹿の大行列: 鹿せんべいを持った観光客になって歩くと、鹿が後ろに一列でついてくる。自分の行列にぶつかったら群がられて終わり
 import { THREE, makeStage, addPark, addShadows, loadDeer, Herd, guards, clamp, rng, $, show, hideLoad, loop, project } from './common.js?v=1'
 import { GLTFLoader } from './lib/loaders/GLTFLoader.js'
-import { connect } from './net.js?v=1'
+import { connect } from './net.js?v=2'
 import { clone as skClone } from './lib/utils/SkeletonUtils.js'
 window.__jsUp = true
 guards()
@@ -238,6 +238,10 @@ function addDeer(kind, x, z, grp = 0) {
   if (!S.sim) d.inst = herd.add({ x, z, yaw: d.yaw, pose: 'idle', s: K.s * (0.95 + S.R() * 0.1), tint: 0.92 + S.R() * 0.14, color: K.col ? new THREE.Color(...K.col) : null })
   S.deer.push(d); return d
 }
+// 場外へ退散: 真ん中から外向きに走って柵を越え、見えなくなったら消す
+const LEAVE_R = ARENA + 8
+function leaveDeer(d) { d.st = 'leave'; d.to = null; let a = Math.atan2(d.z, d.x); if (Math.hypot(d.x, d.z) < 1) a = S.R() * 6.283; a += (S.R() - 0.5) * 0.6; d.tx = Math.cos(a) * (LEAVE_R + 2); d.tz = Math.sin(a) * (LEAVE_R + 2); d.spd = 1.15 + S.R() * 0.25 }
+function removeDeer(d) { const i = S.deer.indexOf(d); if (i >= 0) S.deer.splice(i, 1); if (d.inst) { const j = herd.deer.indexOf(d.inst); if (j >= 0) herd.deer.splice(j, 1) } if (d.cos) d.cos.o.visible = false; if (S.dmap && d.id != null) { S.dmap.delete(d.id); (S.gone = S.gone || new Set()).add(d.id); if (S.gone.size > 400) S.gone.delete(S.gone.values().next().value) } }
 // 大きな鹿の角（枝分かれした角を左右に）。鹿の頭の位置に合わせて毎回置く
 const antlerGeo = (() => { const parts = []; for (const sd of [-1, 1]) { const b = new THREE.CylinderGeometry(0.018, 0.028, 0.34, 5); b.translate(0, 0.17, 0); b.rotateZ(-sd * 0.45); b.translate(sd * 0.06, 0, 0); parts.push(b)
   for (const [h, a, l] of [[0.12, 0.9, 0.14], [0.22, 0.6, 0.16], [0.3, 1.1, 0.12]]) { const t = new THREE.CylinderGeometry(0.01, 0.017, l, 4); t.translate(0, l / 2, 0); t.rotateX(-a * 0.6); t.rotateZ(-sd * a * 0.5); t.translate(sd * (0.06 + h * Math.sin(0.45)), h * Math.cos(0.45), 0); parts.push(t) } }
@@ -348,7 +352,9 @@ function rivalDown(w, why, by) {
   if (!w.alive) return
   w.alive = false; S.events.push(['ko', +S.t.toFixed(2), w.name, why, w.line.length, by === S ? 'me' : by ? by.name : ''])
   const n = w.line.length
-  for (const d of w.line) { d.st = 'wander'; d.grace = 0.6; d.t = 0; d.excite = 3; const a = S.R() * 6.283; d.tx = clamp(d.x + Math.cos(a) * 2, -ARENA + 2, ARENA - 2); d.tz = clamp(d.z + Math.sin(a) * 2, -ARENA + 2, ARENA - 2); d.walk = true }
+  // 2026-12-06 本人「人が死んだ時、ついてきてた鹿達の9割は場外へ退散していくように」: 1割だけ散って残り、9割は柵の外へ走って消える
+  const stay = new Set([...w.line].sort(() => S.R() - 0.5).slice(0, Math.round(n * 0.1)))
+  for (const d of w.line) { if (!stay.has(d)) { leaveDeer(d); continue } d.st = 'wander'; d.grace = 0.6; d.t = 0; d.excite = 3; const a = S.R() * 6.283; d.tx = clamp(d.x + Math.cos(a) * 2, -ARENA + 2, ARENA - 2); d.tz = clamp(d.z + Math.sin(a) * 2, -ARENA + 2, ARENA - 2); d.walk = true }
   w.line = []
   if (by === S) S.kos++
   if (!S.sim) {
@@ -581,8 +587,10 @@ function update(dt) {
     if (hit) { if (w === S) { out(hit[0], hit[1]); return } rivalDown(w, hit[0], hit[1]) }
   }
   // 野良の鹿: 一番近い人に気づくと走ってきて、その人の列の後ろにつく
+  let gone = null
   for (const d of S.deer) {
     if (d.st === 'line' || d.st === 'mob') continue
+    if (d.st === 'leave') { mover(d, d.tx, d.tz, d.K.run * d.spd, dt); if (Math.hypot(d.x, d.z) > LEAVE_R) (gone = gone || []).push(d); continue }
     d.grace = Math.max(0, d.grace - dt); if (d.excite > 0) d.excite -= dt
     if (d.st === 'wander') {
       d.t -= dt
@@ -608,6 +616,7 @@ function update(dt) {
       } else if (Math.hypot(w.px - d.x, w.pz - d.z) > d.K.notice * 4) { d.st = 'wander'; d.to = null }
     }
   }
+  if (gone) for (const d of gone) removeDeer(d)
   // 名所の前を長い行列で通る: 記念写真と見物の鹿（自分だけ）
   for (const sp of SPOTS) {
     const inside = Math.hypot(S.px - sp.x, S.pz - sp.z) < sp.r
@@ -698,9 +707,10 @@ function netState(m) {
   // 直近20回（約2秒）の差の一番小さい所に合わせる（サーバーの時計の進みが数%ずれても置いていかれない）
   S.offs = S.offs || []; S.offs.push(now - m.t); if (S.offs.length > 20) S.offs.shift(); S.clk = Math.min(...S.offs)
   for (const s of m.deer) {
+    if (S.gone && S.gone.has(s.id)) continue
     let d = S.dmap.get(s.id)
     if (!d) { d = addDeer(s.kind, s.x, s.z); d.id = s.id; d.yaw = s.yaw; S.dmap.set(s.id, d) }
-    d.nx = s.x; d.nz = s.z; d.nyaw = s.yaw
+    d.nx = s.x; d.nz = s.z; d.nyaw = s.yaw; d.seen = now
     if (d.st !== 'mob') { if (s.st !== 'line' || d.st !== 'line') d.st = s.st === 'line' ? d.st : s.st }
   }
   const seen = new Set()
@@ -752,7 +762,9 @@ function updateNet(dt) {
     relink(w, w.ids); placeNet(w, dt)
   }
   // 野良の鹿: 届いた位置へなめらかに寄せる
-  const kk = Math.min(1, dt * 10)
+  const kk = Math.min(1, dt * 10), nowS = performance.now() / 1000
+  // 場外へ退散した鹿: 柵の外まで行ったか、サーバーから届かなくなったら消す
+  for (const d of [...S.dmap.values()]) if (d.st === 'leave' && (Math.hypot(d.x, d.z) > ARENA + 6.5 || nowS - (d.seen || nowS) > 1.5)) removeDeer(d)
   for (const d of S.dmap.values()) {
     if (d.st === 'line' || d.st === 'mob' || d.nx === undefined) continue
     const ox = d.x, oz = d.z
@@ -891,6 +903,7 @@ window.__sg = {
   put: (kind, x, z, toLine) => { const d = addDeer(kind, x, z); if (toLine) { d.st = 'join'; d.to = S; d.alertT = 0 } return S.deer.length },
   autoplay: (mode = 'avoid', seed = 1) => { if (S) S.bot = makeBot(mode, seed) },
   endNow: () => { if (S && !S.over) out('self') },
+  koRival: i => { const w = S && S.rivals[i]; if (w) rivalDown(w, 'test') },
   world: () => S ? { px: S.px, pz: S.pz, line: heads(S), best: S.best, over: S.over, t: S.t, why: S.why, kos: S.kos, rivals: S.rivals.filter(r => r.alive).length } : null,
 }
 window.__sgReady = true

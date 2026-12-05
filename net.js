@@ -1,6 +1,6 @@
 // オンライン: online.tom3games.com の部屋とつなぐ。読み解きはサーバーの games/shika.js の encode と同じ並び
 // つながらない・満員・今日の枠を使い切った時は、ロボットだけの広場で遊ぶ（呼ぶ側が決める）
-const KINDS = ['norm', 'kid', 'herd', 'boss', 'cos'], STS = ['wander', 'join', 'line', 'mob']
+const KINDS = ['norm', 'kid', 'herd', 'boss', 'cos'], STS = ['wander', 'join', 'line', 'mob', 'leave']
 
 export function netURL(name) {
   const q = new URLSearchParams(location.search).get('net')

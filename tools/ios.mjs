@@ -15,7 +15,9 @@ for (let i = 0; i < 40; i++) { if (await exec('return !!window.__sgReady')) brea
 out.ready = await exec('return !!window.__sgReady'); out.ua = (await exec('return navigator.userAgent')).slice(0, 70)
 out.fitTitle = await exec('return [document.documentElement.scrollHeight, innerHeight, innerWidth].join(",")')
 await shot('title')
-await exec(`document.getElementById('start').click()`); await sleep(2500)
+await exec(`document.getElementById('pname').value='しかテスト'`)
+await exec(`document.getElementById('start').click()`); await sleep(3500)
+out.net = await exec('return [!!window.__sg.S.net, window.__sg.S.rem ? window.__sg.S.rem.size : -1, (window.__netLog||[]).join(" ")].join("|")')
 // 押して右へ倒す（向きだけ。止まれないので歩き続ける）
 await exec(`const p=document.getElementById('pad'); const o=(x)=>({pointerId:5,pointerType:'touch',bubbles:true,cancelable:true,clientX:x,clientY:560}); window.__x0=window.__sg.world().px; p.dispatchEvent(new PointerEvent('pointerdown',o(200))); p.dispatchEvent(new PointerEvent('pointermove',o(250))); setTimeout(()=>p.dispatchEvent(new PointerEvent('pointerup',o(250))),900)`)
 await sleep(1500); out.turned = await exec('return [window.__x0, window.__sg.world().px]')

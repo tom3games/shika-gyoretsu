@@ -1,6 +1,8 @@
+// X の共有には必ず #奈良鹿大行列遊戯 を付ける（2026-12-05 本人。日本語でも英語でも同じタグ）
 // 鹿の大行列: 鹿せんべいを持った観光客になって歩くと、鹿が後ろに一列でついてくる。自分の行列にぶつかったら群がられて終わり
 import { THREE, makeStage, addPark, addShadows, loadDeer, Herd, guards, clamp, rng, $, show, hideLoad, loop, project } from './common.js?v=1'
 import { GLTFLoader } from './lib/loaders/GLTFLoader.js'
+import { connect } from './net.js?v=1'
 import { clone as skClone } from './lib/utils/SkeletonUtils.js'
 window.__jsUp = true
 guards()
@@ -8,10 +10,10 @@ guards()
 // ---- 文言 ----
 const L = {
   ja: { sub: '鹿せんべいを持った観光客', name: '鹿の<br>大行列', k1: 'スティック', v1: '倒した向きへ曲がる。止まれない', k2: '行列', v2: '近くの鹿が後ろに一列でつく。長いほど良い', k3: 'アウト', v3: '自分の行列・ほかの観光客の行列にぶつかる（柵に当たると後ろの3頭が離れる）', k4: 'せんべい', v4: '投げると、近くの観光客の列の後ろの鹿がこちらへ来る（3回）', k5: '倒す', v5: 'ほかの観光客が自分の列に当たると、その鹿が散って拾える', start: '歩きだす', lead: 'せんべいを持って歩くと、鹿が後ろに並ぶ', howT: '遊び方', ok: 'わかった', credit: '鹿・人の3D: Quaternius（CC0）。音: Wikimedia Commons ほか（CC0）。奈良の鹿は国の天然記念物。鹿せんべい以外は与えない。', tLeft: '倒した', tBest: '最長', tLine: '頭の行列', head: '頭', retry: 'もう一回', loading: '奈良公園へ',
-    hint: '画面のどこかを押して、曲がりたい向きへ倒す', near: 'ぶつかる', hitSelf: '自分の行列にぶつかった', hitWall: '柵にぶつかった', wallLost: n => `柵で${n}頭はなれた`, hitTourist: '観光客にぶつかった', hitPond: '池にはまりそうになった', spot: (n, k) => `${n}で記念写真　${k}頭`, spotWait: n => `${n}まで あと少し`, rtitle: '最長の行列', cap: (n, s) => s ? `${s}の前で ${n}頭` : `奈良公園で ${n}頭`, note: (k, t, s) => `倒した観光客 ${k}人・続いた時間 ${t}・名所の写真 ${s}枚`, rname: n => `観光客${n}`, ko: (n, k) => `${n}が倒れた　${k}頭が散った`, hitLine: n => `${n}の行列にぶつかった`, hitHead: n => `${n}と正面からぶつかった`, stole: (n, k) => `${n}の列から${k}頭`, noThrow: '近くに観光客の列が無い', newcomer: n => `${n}が来た`, cut: 'せんべい',
+    hint: '画面のどこかを押して、曲がりたい向きへ倒す', near: 'ぶつかる', hitSelf: '自分の行列にぶつかった', hitWall: '柵にぶつかった', wallLost: n => `柵で${n}頭はなれた`, hitTourist: '観光客にぶつかった', hitPond: '池にはまりそうになった', spot: (n, k) => `${n}で記念写真　${k}頭`, spotWait: n => `${n}まで あと少し`, rtitle: '最長の行列', cap: (n, s) => s ? `${s}の前で ${n}頭` : `奈良公園で ${n}頭`, note: (k, t, s) => `倒した観光客 ${k}人・続いた時間 ${t}・名所の写真 ${s}枚`, rname: n => `観光客${n}`, guest: '観光客', enter: '広場に空きが出た', pname: 'なまえ（5文字まで）', ko: (n, k) => `${n}が倒れた　${k}頭が散った`, hitLine: n => `${n}の行列にぶつかった`, hitHead: n => `${n}と正面からぶつかった`, stole: (n, k) => `${n}の列から${k}頭`, noThrow: '近くに観光客の列が無い', newcomer: n => `${n}が来た`, cut: 'せんべい',
     ranks: ['ひとりで散歩', 'ちょっとした行列', '参道の行列', '奈良公園名物', '鹿の大行列'], spots: { gate: '南大門', ukimi: '浮見堂', stall: 'せんべい売り場' }, share: (n, k) => `鹿せんべいを持って奈良公園を歩いたら、${n}頭の鹿が後ろに並んだ（観光客${k}人を倒した）`, cosNote: '鹿じゃない人が1人まざっていた', group: '群れがついた', kid: '子鹿が来た', boss: 'ボス鹿が並んだ' },
   en: { sub: 'A tourist holding deer crackers', name: 'The Great<br>Deer Parade', k1: 'Stick', v1: 'Steer the way you push. You cannot stop.', k2: 'Parade', v2: 'Nearby deer line up behind you. Longer is better.', k3: 'Out', v3: 'Hit your own line or another tourist\'s line (hitting the fence loses 3 deer)', k4: 'Cracker', v4: 'Throw one and deer at the back of a nearby line come to you (3 times)', k5: 'Knock out', v5: 'If another tourist walks into your line, their deer scatter for you to pick up', start: 'Start walking', lead: 'Carry crackers and deer line up behind you', howT: 'How to play', ok: 'Got it', credit: '3D: Quaternius (CC0). Sounds: Wikimedia Commons etc. (CC0). Nara deer are protected; feed them deer crackers only.', tLeft: 'KOs', tBest: 'Best', tLine: 'deer in line', head: '', retry: 'Again', loading: 'To Nara Park',
-    hint: 'Press anywhere and push the way you want to turn', near: 'Watch out', hitSelf: 'You walked into your own line', hitWall: 'You hit the fence', wallLost: n => `Hit the fence. ${n} deer wandered off`, hitTourist: 'You bumped into a tourist', hitPond: 'You nearly fell in the pond', spot: (n, k) => `Photo at ${n}`, spotWait: n => `Almost at ${n}`, rtitle: 'Longest parade', cap: (n, s) => s ? `${n} deer at ${s}` : `${n} deer in Nara Park`, note: (k, t, s) => `Tourists knocked out ${k} / Lasted ${t} / Landmark photos ${s}`, rname: n => `Tourist ${n}`, ko: (n, k) => `${n} is out`, hitLine: n => `You walked into ${n}'s line`, hitHead: n => `Head-on with ${n}`, stole: (n, k) => `${k} deer from ${n}`, noThrow: 'No line close enough', newcomer: n => `${n} arrived`, cut: 'Cracker',
+    hint: 'Press anywhere and push the way you want to turn', near: 'Watch out', hitSelf: 'You walked into your own line', hitWall: 'You hit the fence', wallLost: n => `Hit the fence. ${n} deer wandered off`, hitTourist: 'You bumped into a tourist', hitPond: 'You nearly fell in the pond', spot: (n, k) => `Photo at ${n}`, spotWait: n => `Almost at ${n}`, rtitle: 'Longest parade', cap: (n, s) => s ? `${n} deer at ${s}` : `${n} deer in Nara Park`, note: (k, t, s) => `Tourists knocked out ${k} / Lasted ${t} / Landmark photos ${s}`, rname: n => `Tourist ${n}`, guest: 'Tourist', enter: 'A spot opened up in the park', pname: 'Name (up to 5)', ko: (n, k) => `${n} is out`, hitLine: n => `You walked into ${n}'s line`, hitHead: n => `Head-on with ${n}`, stole: (n, k) => `${k} deer from ${n}`, noThrow: 'No line close enough', newcomer: n => `${n} arrived`, cut: 'Cracker',
     ranks: ['A quiet walk', 'A small line', 'A path parade', 'Nara Park sight', 'The Great Deer Parade'], spots: { gate: 'Nandaimon', ukimi: 'Ukimido', stall: 'the cracker stand' }, share: (n, k) => `I walked through Nara Park with deer crackers and ${n} deer lined up behind me (${k} tourists knocked out).`, cosNote: 'One of them was not a deer', group: 'A herd joined', kid: 'A fawn joined', boss: 'The stag joined' },
 }
 let lang = /^ja/.test(navigator.language || 'ja') ? 'ja' : 'en'
@@ -24,8 +26,8 @@ let muted = false
 $('#mute').addEventListener('click', () => { muted = !muted; Snd.setMute(muted); $('#mutewave').style.opacity = muted ? 0 : 1 })
 
 // ---- 舞台 ----
-// 広場は狭め（半径17m）。端は石の柵と杉の木立で閉じる
-const ARENA = 17, SP = 0.95, GAP0 = 1.5, WALK = 2.75
+// 広場は狭め（半径19m。オンラインで5人入るので 2026-12-05 に17から少し広げた）。端は石の柵と杉の木立で閉じる
+const ARENA = 19, SP = 0.95, GAP0 = 1.5, WALK = 2.75
 const stage = makeStage({ fov: 50, far: 260, fog: [0xd6e4e0, 70, 170] })
 const { scene, camera, renderer } = stage
 // ---- 見た目: 冬の夕方の奈良公園。低い暖かい日が左奥から差し、影は右手前へそろって伸びる ----
@@ -318,7 +320,8 @@ function start(seed, opt = {}) {
   S = { R: rng(seed), seed, t: 0, px: 0, pz: 6, vx: 0, vz: 0, face: Math.PI, deer: [], line: [], trail: [{ x: 0, z: 6, d: 0 }], td: 0, best: 0, over: false, sim: !!opt.sim, preview: !!opt.preview, inp: { x: 0, y: 0 }, grp: 0, spots: 0, spotSeen: {}, camx: 0, camz: 6, camd: 24, photo: null, photoCap: '', snapAt: -1, events: [], why: '', rivals: [], rivalN: 0, kos: 0, throws: 3, newT: 0 }
   S.cosAt = S.R() < 0.25 ? 15 + S.R() * 60 : 1e9   // 本人「稀に」: 4回に1回くらい
   for (const c of COS_POOL) c.o.visible = false
-  for (let i = 0; i < 20; i++) spawn()
+  if (opt.net) { S.net = true; S.myId = opt.net.id; S.px = opt.net.x; S.pz = opt.net.z; S.face = opt.net.f; S.trail = [{ x: S.px, z: S.pz, d: 0 }]; S.camx = S.px; S.camz = S.pz; S.dmap = new Map(); S.rem = new Map(); S.repT = 0; S.clk = null }
+  else for (let i = 0; i < 20; i++) spawn()
   if (opt.preview) {
     // タイトルの見本: 観光客の後ろに、きれいな弧で続く行列
     for (let i = 0; i < 16; i++) { const d = S.deer[i]; S.line.push(d); d.st = 'line' }
@@ -329,7 +332,7 @@ function start(seed, opt = {}) {
     placeLine(S); setTimeout(warmSnap, 400); return
   }
   warmSnap()
-  for (let i = 0; i < RIVAL_SLOTS; i++) addRival(i)
+  if (!S.net) for (let i = 0; i < RIVAL_SLOTS; i++) addRival(i)
   if (!S.sim) {
     Snd.init(); Snd.loop('amb', './snd/birds.mp3', 0.28); Snd.loop('wind', './snd/wind.mp3', 0.08)
     show('none'); for (const id of ['#hud', '#pad', '#count', '#throw']) $(id).hidden = false; $('#topbtn').hidden = true
@@ -363,12 +366,14 @@ function out(why, by) {
   for (const d of S.line) { d.st = 'mob'; d.t = 0; const a = S.R() * 6.283, r = 0.7 + S.R() * 1.4; d.tx = S.px + Math.cos(a) * r; d.tz = S.pz + Math.sin(a) * r }
   for (const d of S.deer) if (d.st !== 'mob' && d.st !== 'line' && Math.hypot(d.x - S.px, d.z - S.pz) < 8) { d.st = 'mob'; const a = S.R() * 6.283, r = 1.5 + S.R() * 2; d.tx = S.px + Math.cos(a) * r; d.tz = S.pz + Math.sin(a) * r }
   S.result = { best: S.best, why, spots: S.spots, kos: S.kos, t: Math.round(S.t), time: S.t, by: by ? by.name : '' }
+  // オンライン: 倒れたことと、ぶつかった相手をサーバーへ（部屋の枠が空く）。ロボットの広場で倒れた時は、結果を見ている間は入場させない
+  if (S.net && NET) NET.send({ o: [why, by && by.id ? by.id : 0] }); else if (NET) NET.send({ rest: 1 })
   window.__sgResult = S.result
   if (S.sim) return
   sfx('ng', { vol: 0.6 }); sfx('crunch', { vol: 0.7 })
   if (me) me.play('HitRecieve')
   for (const id of ['#pad', '#stick', '#throw']) $(id).hidden = true; warn(''); hint('')
-  msg(why === 'self' ? T('hitSelf') : why === 'line' ? L[lang].hitLine(L[lang].rname(by.name)) : why === 'head' ? L[lang].hitHead(L[lang].rname(by.name)) : T('hitWall'), 1800)
+  msg(why === 'self' ? T('hitSelf') : why === 'line' ? L[lang].hitLine(wname(by)) : why === 'head' ? L[lang].hitHead(wname(by)) : T('hitWall'), 1800)
   setTimeout(() => { $('#hud').hidden = true; $('#count').hidden = true; for (const r of RIVAL_POOL) if (r.tag) r.tag.hidden = true; fillResult(); show('result'); $('#topbtn').hidden = false }, 2000)
 }
 function fmtT(t) { t = Math.floor(t); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') }
@@ -425,7 +430,7 @@ async function finishPhoto() {
   S.photo = c.toDataURL('image/jpeg', 0.86); return S.photo
 }
 $('#share').addEventListener('click', async () => {
-  const url = location.origin + location.pathname, text = L[lang].share(S.result.best, S.result.kos)
+  const url = location.origin + location.pathname, text = L[lang].share(S.result.best, S.result.kos) + '\n#奈良鹿大行列遊戯'
   try { await finishPhoto(); if (S.photo && navigator.canShare) { const blob = await (await fetch(S.photo)).blob(), f = new File([blob], 'deer-parade.jpg', { type: 'image/jpeg' }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: text + ' ' + url }); return } } } catch (e) { if (e && e.name === 'AbortError') return }
   window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank')
 })
@@ -451,6 +456,7 @@ $('#throw').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPro
 // せんべいを1枚投げる（3回まで）: 近くの相手の列の後ろの鹿が何頭か、こちらの列へ走ってくる
 function throwSenbei() {
   if (!S || S.over || S.throws <= 0) return false
+  if (S.net) { if (!S.rivals.some(w => w.alive && w.line.length)) { sfx('ng', { vol: 0.4 }); return false } NET.send({ th: 1 }); S.throws--; S.events.push(['throw', +S.t.toFixed(2), '', 0]); if (me) me.play('Wave'); S.waveT = 0.7; sfx('crunch', { vol: 0.5 }); setCount(); return true }
   let best = null, bd = 9
   for (const w of S.rivals) if (w.alive) for (let i = Math.floor(w.line.length / 2); i < w.line.length; i++) { const d = w.line[i], L2 = Math.hypot(d.x - S.px, d.z - S.pz); if (L2 < bd) { bd = L2; best = w } }
   if (!best) { if (!S.sim) sfx('ng', { vol: 0.4 }); return false }
@@ -543,6 +549,7 @@ function walk(w, dt, want) {
 
 function update(dt) {
   if (!S || S.preview) return
+  if (S.net) { updateNet(dt); return }
   if (S.over) { mobStep(dt); return }
   S.t += dt
   if (S.bot) S.bot(dt)
@@ -633,6 +640,161 @@ function mover(d, tx, tz, sp, dt) {
 }
 function mobStep(dt) { S.t += dt; for (const d of S.deer) if (d.st === 'mob') { mover(d, d.tx, d.tz, d.K.run, dt); if (Math.hypot(d.tx - d.x, d.tz - d.z) < 0.1) d.yaw = Math.atan2(S.px - d.x, S.pz - d.z) } }
 
+
+// ---- オンライン（online.tom3games.com）----
+// 部屋は1つ・人は5人まで。満員・つながらない・今日の枠を使い切った時は、ロボットだけの広場で遊んで空きを待つ
+// サーバーが決める: 鹿・ロボット・だれの列にどの鹿がいるか。自分の頭の位置とぶつかりは、この端末が決めて送る
+let NET = null, netWait = null
+const wname = w => w && w.human ? (w.hname || L[lang].guest) : L[lang].rname(w ? w.name : '')
+function myName() { return ($('#pname').value || '').trim() }
+// 最初の返事（入場・満員・使えない）を待つ。2.5秒で返らなければロボットの広場へ
+function netAsk(first) {
+  return new Promise(ok => {
+    netWait = ok
+    if (NET && NET.open) { NET.send({ again: 1 }) }
+    else if (first || !NET || NET.closed) { if (NET) NET.close(); NET = connect(myName(), onNet); if (!NET) { netWait = null; ok(null); return } }
+    setTimeout(() => { if (netWait === ok) { netWait = null; ok(null) } }, 2500)
+  })
+}
+function onNet(m) {
+  if (!m.bin) (window.__netLog = window.__netLog || []).push((S ? S.t.toFixed(1) : '-') + ':' + m.t)
+  if (m.t === 'in') { const w = netWait; netWait = null; if (w) w(m); else enterNet(m); return }
+  if (m.t === 'wait' || m.t === 'off') { if (m.t === 'off') { NET && NET.close(); NET = null } const w = netWait; netWait = null; if (w) w(null); return }
+  if (m.t === 'lost') { NET = null; const w = netWait; netWait = null; if (w) w(null); if (S && S.net) netLost(); return }
+  if (m.t === 'idle') { if (S && S.net) netLost(); if (NET) NET.send({ again: 1 }); return }
+  if (!S || !S.net) return
+  if (m.bin) netState(m)
+  else if (m.t === 'names') { S.names = new Map(m.l.map(([id, n, h, bn]) => [id, { n, h, bn }])); for (const w of S.rem.values()) nameW(w) }
+  else if (m.t === 'ev') for (const e of m.l) {
+    if (e.t === 'ko') {
+      if (e.by === S.myId && e.who !== S.myId) { S.kos++; sfx('ok', { vol: 0.5 }); setCount() }
+      const w = S.rem.get(e.who); if (w && !S.sim) { const pool = RIVAL_POOL[w.slot]; pool.p.play('HitRecieve'); w.downT = performance.now() }
+      S.events.push(['ko', +S.t.toFixed(2), w ? w.name : '', e.why, 0, e.by === S.myId ? 'me' : ''])
+    }
+  }
+}
+// ロボットの広場で遊んでいる最中に空きが出た: 安全な所から入り直す
+function enterNet(m) {
+  if (!S || S.over || S.net || S.preview) { if (NET) NET.send({ o: ['self', 0] }); return }
+  start(null, { net: m }); msg(T('enter'), 1100)
+}
+function remote(id, col) {
+  let w = S.rem.get(id)
+  if (!w) {
+    w = { rival: true, ctrl: 'net', id, slot: col, col: RIVAL_COL[col], name: '', px: 0, pz: 0, face: 0, trail: [], td: 0, line: [], alive: true, buf: [], ids: [] }
+    S.rem.set(id, w); S.rivals.push(w)
+    const pool = RIVAL_POOL[col]
+    if (pool && !S.sim) { pool.p.o.visible = true; pool.ring.visible = true; pool.p.play('Walk'); if (!pool.tag) { pool.tag = document.createElement('div'); pool.tag.className = 'rtag'; pool.tag.style.background = '#' + new THREE.Color(pool.col).getHexString() + 'dd'; $('#app').appendChild(pool.tag) } pool.tag.hidden = false }
+    nameW(w)
+  }
+  return w
+}
+function nameW(w) { const n = S.names && S.names.get(w.id); if (n) { w.human = !!n.h; w.hname = n.n; w.name = n.bn || '' } const pool = RIVAL_POOL[w.slot]; if (pool && pool.tag) pool.tag.textContent = wname(w) }
+function hideRemote(w) { const pool = RIVAL_POOL[w.slot]; if (pool) { pool.p.o.visible = false; pool.ring.visible = false; if (pool.tag) pool.tag.hidden = true } }
+function setTrail(w, pts) { w.trail = []; w.td = 0; let px = null, pz = null; for (const [x, z] of pts) { if (px !== null) w.td += Math.hypot(x - px, z - pz); w.trail.push({ x, z, d: w.td }); px = x; pz = z } if (!w.trail.length) w.trail.push({ x: w.px, z: w.pz, d: 0 }) }
+// サーバーの状態を受け取る（10回/秒）
+function netState(m) {
+  const now = performance.now() / 1000
+  // 直近20回（約2秒）の差の一番小さい所に合わせる（サーバーの時計の進みが数%ずれても置いていかれない）
+  S.offs = S.offs || []; S.offs.push(now - m.t); if (S.offs.length > 20) S.offs.shift(); S.clk = Math.min(...S.offs)
+  for (const s of m.deer) {
+    let d = S.dmap.get(s.id)
+    if (!d) { d = addDeer(s.kind, s.x, s.z); d.id = s.id; d.yaw = s.yaw; S.dmap.set(s.id, d) }
+    d.nx = s.x; d.nz = s.z; d.nyaw = s.yaw
+    if (d.st !== 'mob') { if (s.st !== 'line' || d.st !== 'line') d.st = s.st === 'line' ? d.st : s.st }
+  }
+  const seen = new Set()
+  for (const sw of m.walkers) {
+    seen.add(sw.id)
+    if (sw.id === S.myId) { S.ids = sw.line; continue }
+    const w = remote(sw.id, sw.col)
+    if (sw.alive && !w.alive) { w.alive = true; w.downT = 0; w.trail = []; w.buf = [] }
+    w.alive = sw.alive; w.ids = sw.line
+    w.buf.push([m.t, sw.x, sw.z, sw.f]); if (w.buf.length > 30) w.buf.shift()
+    if (m.full && sw.trail) { w.px = sw.x; w.pz = sw.z; w.face = sw.f; setTrail(w, sw.trail) }
+    if (!w.trail.length) { w.px = sw.x; w.pz = sw.z; w.face = sw.f; w.trail = [{ x: sw.x, z: sw.z, d: 0 }]; w.td = 0 }
+  }
+  for (const w of [...S.rem.values()]) if (!seen.has(w.id)) { hideRemote(w); S.rem.delete(w.id); S.rivals = S.rivals.filter(v => v !== w) }
+}
+// 列の中身を id から組み直す。新しく入った鹿は、今いる所から列の場所へ0.3秒で寄せる
+function relink(w, ids) {
+  const old = new Set(w.line), nl = []
+  for (const id of ids || []) { const d = S.dmap.get(id); if (!d || d.st === 'mob') continue; if (!old.has(d)) d.jb = 0.3; d.st = 'line'; nl.push(d) }
+  w.line = nl
+}
+function placeNet(w, dt) {
+  const keep = w.line.map(d => d.jb > 0 ? [d.x, d.z] : null)
+  placeLine(w)
+  w.line.forEach((d, i) => { if (!keep[i]) return; const k = 1 - Math.max(0, d.jb -= dt) / 0.3; d.x = keep[i][0] + (d.x - keep[i][0]) * Math.min(1, k * 0.5 + 0.15); d.z = keep[i][1] + (d.z - keep[i][1]) * Math.min(1, k * 0.5 + 0.15) })
+}
+function interp(w, rt) {
+  const B = w.buf; if (!B.length) return
+  let i = B.length - 1; while (i > 0 && B[i - 1][0] > rt) i--
+  const a = B[Math.max(0, i - 1)], b = B[i]
+  if (rt >= b[0] || a === b) { w.px = b[1]; w.pz = b[2]; w.face = b[3]; return }
+  const k = clamp((rt - a[0]) / Math.max(0.001, b[0] - a[0]), 0, 1); let df = b[3] - a[3]; while (df > Math.PI) df -= 6.283; while (df < -Math.PI) df += 6.283
+  w.px = a[1] + (b[1] - a[1]) * k; w.pz = a[2] + (b[2] - a[2]) * k; w.face = a[3] + df * k
+}
+function updateNet(dt) {
+  if (S.over) mobStep(dt); else S.t += dt
+  // ほかの人とロボット: 0.15秒前の位置を、前後の2つの状態から割り出して動かす。通った道はこちらで記録して列を並べる
+  // 表示するサーバーの時刻は、ゲームの1コマごとに dt ずつ進め、届いた時刻との差を少しずつ詰める（画面の1枚ごとに跳ばない）
+  // 画面が重くてゲームの時間が遅れた時は強めに追いつく（1秒以上ずれた時だけ一気に合わせる）
+  const tgt = performance.now() / 1000 - (S.clk || 0) - 0.18, gap = tgt - S.rt
+  S.rt = S.rt == null || Math.abs(gap) > 1 ? tgt : S.rt + dt + gap * Math.min(1, dt * (Math.abs(gap) > 0.1 ? 3 : 0.8))
+  const rt = S.rt
+  for (const w of S.rem.values()) {
+    if (!w.alive) { if (w.downT && performance.now() - w.downT > 1400) hideRemote(w); w.line = []; continue }
+    if (!S.sim) { const pool = RIVAL_POOL[w.slot]; if (pool && !pool.p.o.visible) { pool.p.o.visible = true; pool.ring.visible = true; if (pool.tag) pool.tag.hidden = false; pool.p.play('Walk') } }
+    interp(w, rt)
+    const last = w.trail[w.trail.length - 1], dd = Math.hypot(w.px - last.x, w.pz - last.z)
+    if (dd > 0.08) { w.td += dd; w.trail.push({ x: w.px, z: w.pz, d: w.td }); const keep = w.td - (gapOf(w, w.line.length) + 8); while (w.trail.length > 900 && w.trail[1].d < keep) w.trail.shift() }
+    relink(w, w.ids); placeNet(w, dt)
+  }
+  // 野良の鹿: 届いた位置へなめらかに寄せる
+  const kk = Math.min(1, dt * 10)
+  for (const d of S.dmap.values()) {
+    if (d.st === 'line' || d.st === 'mob' || d.nx === undefined) continue
+    const ox = d.x, oz = d.z
+    d.x += (d.nx - d.x) * kk; d.z += (d.nz - d.z) * kk
+    let dy = d.nyaw - d.yaw; while (dy > Math.PI) dy -= 6.283; while (dy < -Math.PI) dy += 6.283; d.yaw += dy * kk
+    d.sx = Math.hypot(d.x - ox, d.z - oz) / Math.max(dt, 0.001)
+  }
+  if (S.over) { for (const w of S.rem.values()) if (w.alive) placeNet(w, dt); return }
+  if (S.bot) S.bot(dt)
+  const mag = Math.min(1, Math.hypot(S.inp.x, S.inp.y))
+  walk(S, dt, mag > 0.01 ? Math.atan2(S.inp.x, S.inp.y) : null)
+  // 自分の列: 増えたら音と数
+  const before = S.line.length
+  relink(S, S.ids); placeNet(S, dt)
+  if (S.line.length > before && !S.sim) { if (heads(S) > S.best) { S.best = heads(S); if (S.best % 10 === 0 || S.best === 5) S.snapAt = S.t + 0.1 } const d = S.line[S.line.length - 1]; if (d && d.kind === 'boss') { sfx('step', { vol: 0.7, rate: 0.55 }); setTimeout(() => sfx('step', { vol: 0.6, rate: 0.5 }), 180) } else sfx('step', { vol: 0.22 }) }
+  if (S.line.length !== before) setCount()
+  // 柵: 押し戻して柵に沿わせる（列の後ろが離れるのはサーバーが決める）
+  { const r = Math.hypot(S.px, S.pz); if (r > ARENA - 0.5) { const k = (ARENA - 0.5) / r, nx = S.px / r, nz = S.pz / r; S.px *= k; S.pz *= k; const fx = Math.sin(S.face), fz = Math.cos(S.face), tx = -nz, tz = nx, sg = fx * tx + fz * tz >= 0 ? 1 : -1; S.face = Math.atan2(tx * sg - nx * 0.15, tz * sg - nz * 0.15) } }
+  // 位置を送る（4回/秒）
+  S.repT -= dt; if (S.repT <= 0 && NET) { S.repT = 0.25; NET.send({ p: [+S.px.toFixed(2), +S.pz.toFixed(2), +S.face.toFixed(3), mag > 0.01 ? +Math.atan2(S.inp.x, S.inp.y).toFixed(3) : 9, +S.t.toFixed(3)] }) }
+  // ぶつかり（自分だけ）: 自分の列（先頭3頭は除く）・ほかの人の列・頭どうしは列の短い方
+  for (const v of [S, ...S.rem.values()]) {
+    if (v !== S && !v.alive) continue
+    for (let i = v === S ? 3 : 0; i < v.line.length; i++) { const d = v.line[i]; if (d.jb > 0) continue; if (Math.hypot(d.x - S.px, d.z - S.pz) - d.K.r < 0.32) { out(v === S ? 'self' : 'line', v === S ? null : v); return } }
+    if (v !== S && Math.hypot(v.px - S.px, v.pz - S.pz) < 0.6 && v.line.length > S.line.length + 2) { out('head', v); return }
+  }
+  // 名所の前を長い行列で通る: 記念写真（見物の鹿はサーバーが出す）
+  for (const sp of SPOTS) {
+    const inside = Math.hypot(S.px - sp.x, S.pz - sp.z) < sp.r
+    if (inside && !sp.inside && S.line.length >= 8 && !(S.spotSeen[sp.id] > S.t - 20)) { S.spotSeen[sp.id] = S.t; S.spots++; S.events.push(['spot', +S.t.toFixed(2), sp.id, S.line.length]); if (!S.sim) { sfx('ok', { vol: 0.5 }); snapTop(sp.id) } }
+    sp.inside = inside
+  }
+  if (!S.sim) { if (S.hintT > 0) { S.hintT -= dt; if (S.hintT <= 0) hint('') } if (S.waveT > 0) S.waveT -= dt }
+}
+// 回線が切れた: 今の列のまま、ロボットの広場に切り替えて続ける（ほかの人は消え、鹿は自分で動き出す）
+function netLost() {
+  for (const w of S.rem.values()) hideRemote(w)
+  S.net = false; S.rem.clear(); S.rivals = []; S.rivalN = 0
+  for (const d of S.deer) { if (d.st !== 'line') d.st = 'wander'; d.to = null; d.t = 0; d.tx = d.x; d.tz = d.z; d.grace = d.grace || 0; d.excite = 0 }
+  for (let i = 0; i < RIVAL_SLOTS; i++) addRival(i)
+}
+
 // ---- 描画 ----
 let lastT = performance.now()
 function render() {
@@ -671,10 +833,20 @@ function render() {
   if (S && S.snapAt > 0 && S.t >= S.snapAt) { S.snapAt = -1; if (!S.over && heads(S) > (S.photoN || 0) * (S.photoSpot ? 1.4 : 1)) snapTop(null) }
 }
 const dbg = loop(update, render)
-$('#start').addEventListener('click', () => { if (PEOPLE) start(); else { $('#start').disabled = true; peopleReady.then(() => { $('#start').disabled = false; start() }) } })
+// はじめる・もう一回: 部屋に空きがあれば入る。無ければロボットの広場で遊びながら空きを待つ（空いたら安全な所から入り直す）
+async function go(first) {
+  $('#start').disabled = true; $('#bAgain').disabled = true
+  try { localStorage.setItem('sg_name', myName()) } catch (e) {}
+  const [m] = await Promise.all([netAsk(first), PEOPLE ? null : peopleReady])
+  $('#start').disabled = false; $('#bAgain').disabled = false
+  start(null, m ? { net: m } : {})
+}
+try { $('#pname').value = localStorage.getItem('sg_name') || '' } catch (e) {}
+$('#pname').placeholder = T('pname')
+$('#start').addEventListener('click', () => go(true))
 $('#howBtn').addEventListener('click', () => { $('#how').hidden = false })
 $('#howClose').addEventListener('click', () => { $('#how').hidden = true })
-$('#bAgain').addEventListener('click', () => { Snd.init(); start() })
+$('#bAgain').addEventListener('click', () => { Snd.init(); go(false) })
 start(5, { preview: true }); show('title'); hideLoad()
 
 // ---- 人の速さの bot（検査用） ----

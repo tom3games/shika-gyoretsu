@@ -43,6 +43,8 @@
 #start:active{box-shadow:0 1px 0 #6e1f18}
 .hcredit{margin:4px 0 12px;color:#e8dcc0aa}
 #rnote{white-space:pre-line}
+#pname{display:block;margin:0 auto 12px;width:13em;max-width:80%;padding:10px 12px;border:2px solid #8b6428;border-radius:8px;background:#f3e9d2;color:#2b2118;font:700 16px/1.2 sans-serif;text-align:center;-webkit-user-select:text;user-select:text}
+#pname::placeholder{color:#8b7a5e}
 .qbtn{appearance:none;border:0;width:58px;height:58px;border-radius:50%;background:#2b2118cc;color:#fff8e6;font:900 26px/1 sans-serif;flex:none}
 .howov{position:fixed;inset:0;z-index:20;background:#1a140ccc;display:flex;align-items:center;justify-content:center;padding:20px}
 .howbox{background:#2b2118;border-radius:10px;padding:18px 16px 16px;max-width:360px;width:100%;text-align:center;box-shadow:0 8px 24px #000a}
@@ -82,7 +84,7 @@
 <section id="title" class="screen dim">
  <div class="title-top"><h1><small data-t="sub">鹿せんべいを持った観光客</small><span data-t="name">鹿の<br>大行列</span></h1>
  <p class="lead" data-t="lead">せんべいを持って歩くと、鹿が後ろに並ぶ</p></div>
- <div class="bottom"><div class="rrow"><button class="sen" id="start" data-t="start">歩きだす</button><button class="qbtn" id="howBtn" aria-label="遊び方">?</button></div></div>
+ <div class="bottom"><input id="pname" maxlength="5" autocomplete="off" enterkeyhint="done" aria-label="なまえ"><div class="rrow"><button class="sen" id="start" data-t="start">歩きだす</button><button class="qbtn" id="howBtn" aria-label="遊び方">?</button></div></div>
 </section>
 <div id="how" class="howov" hidden><div class="howbox"><h2 data-t="howT">遊び方</h2><div class="legend">
   <b data-t="k1">スティック</b><span data-t="v1">触った所から、なぞった向きへ歩く</span>
@@ -105,6 +107,6 @@ setTimeout(function(){if(window.__sgReady)return;var d=document.createElement('d
 </script>
 <script src="sfx.js?v=1"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="game.js?v=13"></script>
+<script type="module" src="game.js?v=14"></script>
 <script src="support.js?v=1" data-ja="鹿せんべい" data-en="deer crackers" data-ko="사슴 센베이"></script>
 </body></html>
